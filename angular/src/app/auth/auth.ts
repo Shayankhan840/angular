@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterOutlet],
   selector: 'app-auth',
   styleUrl: './auth.scss',
   templateUrl: './auth.html',
 })
-export class Auth {}
+export class Auth { }
