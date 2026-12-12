@@ -1,7 +1,8 @@
 import { Component } from "@angular/core";
-import { RouterOutlet } from "@angular/router";
+// import { RouterLink } from "@angular/router";
+import { AboutPage } from "./about-page/about-page";
 @Component({
-  imports: [RouterOutlet],
+  imports: [ AboutPage],
   selector: "app-public",
   styleUrl: "./public.scss",
   templateUrl: "./public.html",

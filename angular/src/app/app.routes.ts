@@ -15,7 +15,7 @@ export const routes: Routes = [
     children: homeRoutes,
   },
   {
-    path: "public",
+    path: "",
     children: publicRoutes,
   },
 ];

@@ -1,1 +1,31 @@
-<p>register works!</p>
+<div class="container mt-5">
+  <div class="card shadow-sm mx-auto" style="max-width: 400px">
+    <form class="d-flex flex-column gap-3 p-4">
+      <div>
+        <label for="exampleMenuFormEmail1" class="form-label">Email address</label>
+        <input
+          type="email"
+          class="form-control"
+          id="exampleMenuFormEmail1"
+          placeholder="email@example.com"
+        />
+      </div>
+      <div>
+        <label for="exampleMenuFormPassword1" class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          id="exampleMenuFormPassword1"
+          placeholder="Password"
+        />
+      </div>
+    
+      <div class="vstack gap-2">
+        <button type="submit" class="btn btn-primary">Sign up</button>
+        <a class="link-secondary text-decoration-none" routerLink="/auth"
+          >Already have an account? Sign in</a
+        >
+      </div>
+    </form>
+  </div>
+</div>
