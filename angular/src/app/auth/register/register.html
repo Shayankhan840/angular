@@ -1,6 +1,6 @@
 <div class="container mt-5">
   <div class="card shadow-sm mx-auto" style="max-width: 400px">
-    <form class="d-flex flex-column gap-3 p-4">
+    <form class="d-flex flex-column gap-3 p-4" (ngSubmit)="onSubmit($event)">
       <div>
         <label for="exampleMenuFormEmail1" class="form-label">Email address</label>
         <input
@@ -8,6 +8,8 @@
           class="form-control"
           id="exampleMenuFormEmail1"
           placeholder="email@example.com"
+          [value]="email"
+          (input)="email = $any($event.target).value"
         />
       </div>
       <div>
@@ -17,9 +19,12 @@
           class="form-control"
           id="exampleMenuFormPassword1"
           placeholder="Password"
+          [value]="password"
+          (input)="password = $any($event.target).value"
+          // similar like onchange of react
         />
       </div>
-    
+
       <div class="vstack gap-2">
         <button type="submit" class="btn btn-primary">Sign up</button>
         <a class="link-secondary text-decoration-none" routerLink="/auth"
