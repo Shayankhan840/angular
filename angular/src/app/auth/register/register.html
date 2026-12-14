@@ -1,6 +1,6 @@
 <div class="container mt-5">
   <div class="card shadow-sm mx-auto" style="max-width: 400px">
-    <form class="d-flex flex-column gap-3 p-4" (ngSubmit)="onSubmit($event)">
+    <form class="d-flex flex-column gap-3 p-4" (ngSubmit)="onSubmit()">
       <div>
         <label for="exampleMenuFormEmail1" class="form-label">Email address</label>
         <input
@@ -20,13 +20,19 @@
           id="exampleMenuFormPassword1"
           placeholder="Password"
           [value]="password"
-          (input)="password = $any($event.target).value"
+          (input)="password = $any($event.target).value" // $any bypass  the strict checking of typescript,
           // similar like onchange of react
         />
       </div>
-
+      @if (errorMessage()) {
+        <div class="text-danger">
+          {{ errorMessage() }}
+        </div>
+      }
       <div class="vstack gap-2">
-        <button type="submit" class="btn btn-primary">Sign up</button>
+        <button type="submit" class="btn btn-primary" [disabled]="isLoading()">
+          Sign up
+        </button>
         <a class="link-secondary text-decoration-none" routerLink="/auth"
           >Already have an account? Sign in</a
         >
