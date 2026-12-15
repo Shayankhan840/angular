@@ -5,7 +5,6 @@ import { User } from './auth.model';
 
 import { environment } from '../../../environments/environment';
 
-
 @Injectable({
   providedIn: 'root',
 })
@@ -15,10 +14,17 @@ export class AuthService {
   private apiUrl = `${environment.apiUrl}`;
 
   login(user: User) {
-    return this.http.post<User>(`${this.apiUrl}/auth/sign-in`, user);
+    return this.http.post<User>(`${this.apiUrl}/auth/sign-in`, user, {
+      withCredentials: true,
+    });
+  }
+  logout() {
+    return this.http.post(`${this.apiUrl}/auth/sign-out`, {}, { withCredentials: true });
   }
 
   register(user: User) {
-    return this.http.post<User>(`${this.apiUrl}/users/sign-up`, user);
+    return this.http.post<User>(`${this.apiUrl}/users/sign-up`, user, {
+      withCredentials: true,
+    });
   }
 }

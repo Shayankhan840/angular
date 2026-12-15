@@ -1,2 +1,10 @@
-<p>home works!</p>
-<router-outlet></router-outlet>
+<!-- Button on Home page -->
+<app-navbar></app-navbar>
+<button class="btn btn-primary" (click)="openModal()">
+  + Add Todo
+</button>
+
+<!-- Renders the modal component only when isModalOpen() is true -->
+@if(isModalOpen()) {
+  <app-add-todo-modal (close)="closeModal()"></app-add-todo-modal>
+}

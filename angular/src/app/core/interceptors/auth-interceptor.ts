@@ -1,0 +1,32 @@
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, EMPTY, throwError } from 'rxjs';
+import { environment } from '../../../../environments/environment';
+
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const router = inject(Router);
+
+  // 1. Prepend baseUrl automatically if a relative path like '/auth/login' is passed
+  const url = req.url.startsWith('http') ? req.url : `${environment.apiUrl}${req.url}`;
+
+  // 2. Clone the request to attach baseUrl and withCredentials globally
+  const modifiedReq = req.clone({
+    url,
+    withCredentials: true,
+  });
+
+  // 3. Pass the request forward and handle 401 errors globally
+  return next(modifiedReq).pipe(
+    catchError((error: HttpErrorResponse) => {
+      if (error.status === 401 && !req.url.includes('/auth/login')) {
+        alert('Your session has expired. Please log in again.');
+        router.navigate(['/auth']);
+        return EMPTY;
+      }
+
+      const message = error.error?.message || 'Something went wrong!';
+      return throwError(() => new Error(message));
+    }),
+  );
+};
