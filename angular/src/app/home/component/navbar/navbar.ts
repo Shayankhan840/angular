@@ -15,6 +15,7 @@ export class Navbar {
   onLogout() {
     this.authService.logout().subscribe({
       next: () => {
+        this.router.navigate(['/auth']);
         console.log('Logout successful');
       },
       error: (err) => {

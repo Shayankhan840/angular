@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
-import { Todo } from './todo.model';
+import { Todo, CreateTodo } from './todo.model';
+import { map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -11,16 +12,27 @@ export class HomeService {
 
   private apiUrl = `${environment.apiUrl}`;
 
-  createTodos(data: Todo) {
-    console.log('Service: Creating todo:', data);
-    return this.http.post<Todo>(`${this.apiUrl}/notes`, data, {
-      withCredentials: true,
-    });
+  // createTodos(data: CreateTodo) {
+  //   console.log('Service: Creating todo:', data);
+  //   return this.http.post<Todo>(`${this.apiUrl}/notes`, data, {
+  //     withCredentials: true,
+  //   });
+  // }
+
+  
+  createTodos(todo: CreateTodo) {
+    return this.http
+      .post<{ notes?: Todo; data?: Todo }>(`${this.apiUrl}/notes`, todo, {
+        withCredentials: true,
+      }).pipe(map((res) => res.notes ?? res.data ?? (res as unknown as Todo)));
   }
+
   getTodos() {
     console.log('Service: Fetching todos');
-    return this.http.get<Todo[]>(`${this.apiUrl}/notes`, {
-      withCredentials: true,
-    });
+    return this.http
+      .get<{ notes: { data: Todo[] } }>(`${this.apiUrl}/notes`, {
+        withCredentials: true,
+      })
+      .pipe(map((res) => res.notes.data));
   }
 }

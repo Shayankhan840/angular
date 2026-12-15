@@ -9,16 +9,20 @@ import { FormsModule } from '@angular/forms';
 })
 export class AddTodoModal {
   close = output<void>();
-  todoAdded = output<{ title: string; description: string }>();
+  todoAdded = output<{ title: string; content: string }>();
 
   title = signal('');
-  description = signal('');
+  content = signal('');
+  setError = signal<boolean>(false);
 
   onSubmit() {
-    if (!this.title().trim()) return;
+    if (!this.title().trim()) {
+      this.setError.set(true);
+      return;
+    }
     console.log('submit:', this.title());
-    console.log('Description:', this.description());
-    this.todoAdded.emit({ title: this.title(), description: this.description() });
+    console.log('Content:', this.content());
+    this.todoAdded.emit({ title: this.title(), content: this.content() });
     this.close.emit();
   }
 }

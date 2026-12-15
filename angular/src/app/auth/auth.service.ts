@@ -18,6 +18,7 @@ export class AuthService {
       withCredentials: true,
     });
   }
+  
   logout() {
     return this.http.post(`${this.apiUrl}/auth/sign-out`, {}, { withCredentials: true });
   }

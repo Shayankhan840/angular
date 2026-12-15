@@ -13,23 +13,26 @@
       <form (ngSubmit)="onSubmit()">
         <div class="modal-body">
           <div class="mb-3">
-            <label class="form-label">Title</label>
+            <label class="form-label">Title<span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
+              [class.is-invalid]="setError()"
               [ngModel]="title()"
-              (ngModelChange)="title.set($event)"
+              (ngModelChange)="title.set($event); setError.set(false)"
               name="title"
-              required
             />
+            @if (setError()) {
+              <div class="invalid-feedback">Title Empty</div>
+            }
           </div>
           <div class="mb-3">
-            <label class="form-label">Description</label>
+            <label class="form-label">Content</label>
             <textarea
               class="form-control"
-              [ngModel]="description()"
-              (ngModelChange)="description.set($event)"
-              name="description"
+              [ngModel]="content()"
+              (ngModelChange)="content.set($event)"
+              name="content"
             ></textarea>
           </div>
         </div>
