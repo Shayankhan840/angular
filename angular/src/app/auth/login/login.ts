@@ -3,6 +3,7 @@ import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 import { FormsModule } from '@angular/forms';
 import { User } from '../auth.model';
+
 @Component({
   imports: [RouterLink, FormsModule],
   selector: 'app-login',
@@ -14,9 +15,11 @@ export class Login {
   private router = inject(Router);
   email: string = '';
   password: string = '';
+  // userEmail: any = '';
   errorMessage = signal<string>(''); //signal track only specific  values not the entire html
   isLoading = signal<boolean>(false);
 
+ 
   onSubmit() {
     // event.preventDefault();
     console.log('Email:', this.email);
@@ -34,7 +37,10 @@ export class Login {
       next: (response) => {
         console.log('Login successful:', response);
         this.router.navigate(['/home']);
+        localStorage.setItem('userEmail',this.email);
         this.isLoading.set(false);
+        this.authService.setUser(this.email);
+        // this.onLogin();
       },
       error: (error) => {
         console.error('Login failed:', error);

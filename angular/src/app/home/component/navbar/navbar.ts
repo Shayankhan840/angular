@@ -9,18 +9,22 @@ import { AuthService } from '../../../auth/auth.service';
   templateUrl: './navbar.html',
 })
 export class Navbar {
-  private authService = inject(AuthService);
+  authService = inject(AuthService);
   private router = inject(Router);
+ userEmail  = localStorage.getItem('userEmail');
+ 
+ // console.log(this.authService.user());
 
   onLogout() {
     this.authService.logout().subscribe({
       next: () => {
         this.router.navigate(['/auth']);
         console.log('Logout successful');
+        localStorage.removeItem('userEmail');
       },
       error: (err) => {
         console.error('Logout failed:', err);
       },
     });
-  } 
+  }
 }

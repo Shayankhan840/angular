@@ -4,12 +4,22 @@
     <span class="brand-name">TODOs</span>
   </div>
 
-  <button class="logout-button" type="button" (click)="onLogout()">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M10 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5M14 8l4 4-4 4M18 12H8" />
-    </svg>
-    <span>Logout</span>
-  </button>
+  <div class="navbar-actions">
+    <div class="account" aria-label="Signed in as alex@example.com">
+      <svg class="avatar-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 21a7.5 7.5 0 0 1 15 0" />
+      </svg>
+      <span class="account-email">{{ userEmail || 'alex@example.com' }}</span>
+
+    </div>
+
+    <button class="logout-button" type="button" (click)="onLogout()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5M14 8l4 4-4 4M18 12H8" />
+      </svg>
+      <span>Logout</span>
+    </button>
+  </div>
 </nav>
 
 <style>
@@ -53,6 +63,36 @@
     font-size: 20px;
     font-weight: 750;
     letter-spacing: -0.5px;
+  }
+
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .account {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+  }
+
+  .avatar-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .account-email {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   .logout-button {
