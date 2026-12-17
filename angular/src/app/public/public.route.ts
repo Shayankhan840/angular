@@ -6,6 +6,6 @@ export const publicRoutes: Routes = [
     {
         path: '',
         component: Public,
-        
+
     }
 ];
