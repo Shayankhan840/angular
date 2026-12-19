@@ -16,8 +16,8 @@
         </p>
       </div>
       <div class="card-footer d-flex justify-content-end gap-2">
-        <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
-        <button type="button" class="btn btn-sm btn-outline-danger">Delete</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onUpdate(todo)">Edit</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="handleDelClick(todo)">Delete</button>
       </div>
     </div>
     } @empty {
@@ -26,7 +26,10 @@
   </div>
   <!-- Renders the modal component only when isModalOpen() is true -->
   @if (isModalOpen()) {
-  <app-add-todo-modal (close)="closeModal()" (todoAdded)="onTodoAdded($event)" />
+  <app-add-todo-modal [data]="{ id: selectedTodoId,title:selectedTodoTitle,content:selectedTodoContent, mode }" (close)="closeModal()" (todoAdded)="onTodoAdded($event)" (todoEdit)="updateTodo($event)" />
+  }
+  @if(isDelModalOpen()){
+  <app-permisson-modal [data]="{id:selectedTodoId}" (close)="closeDelModal()" />
   }
 
 </div>

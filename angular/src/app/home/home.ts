@@ -1,20 +1,35 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, Injectable } from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
 import { Navbar } from './component/navbar/navbar';
 import { AddTodoModal } from './component/add-todo-modal/add-todo-modal';
 import { HomeService } from './home.service';
+// import { AddTodoModal } from './component/add-todo-modal/add-todo-modal';
 import { Todo, CreateTodo } from './todo.model';
+import { ToastrService } from '@iqx-limited/ngx-toastr';
+// import {PermissonModal}
+import { PermissonModal } from './component/permisson-modal/permisson-modal';
 
 @Component({
-  imports: [Navbar, AddTodoModal],
+  imports: [Navbar, AddTodoModal, PermissonModal],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
+@Injectable({
+  providedIn: 'root',
+})
 export class Home {
   isModalOpen = signal(false);
+  isDelModalOpen = signal(false);
   private homeServices = inject(HomeService);
+  // private editModal = inject(AddTodoModal);
+  toastr = inject(ToastrService);
   todos = signal<Todo[]>([]);
+  selectedTodoId?: number;
+  selectedTodoTitle?: string;
+  selectedTodoContent?: string;
+  mode: 'ADD' | 'UPDATE' = 'ADD';
+
 
   ngOnInit(): void {
     this.getTodos();
@@ -26,6 +41,9 @@ export class Home {
 
   closeModal() {
     this.isModalOpen.set(false);
+  }
+  closeDelModal() {
+    this.isDelModalOpen.set(false);
   }
 
   onTodoAdded(todo: { title: string; content: string }) {
@@ -39,6 +57,7 @@ export class Home {
           content: todo.content,
         };
         this.todos.update((todos) => [newTodo, ...todos]);
+        this.toastr.success('Todo Added Successfully');
         this.isModalOpen.set(false);
       },
       error: (error) => {
@@ -46,18 +65,54 @@ export class Home {
       },
     });
   }
-  onUpdateTodo(todo: { id: number; title: string; content: string }) {
+
+  updateTodo(todo: { id: number; title: string; content: string }) {
     console.log('Todo added:', todo);
     this.homeServices.updateTodo(todo).subscribe({
       next: (updatedTodo) => {
         console.log('todo created:', updatedTodo,)
+        this.toastr.success('Todo Update Successfully');
+        this.isModalOpen.set(false);
+        this.getTodos();
       },
       error: (error) => {
         console.error(`error in creating todos`, error);
       }
     })
   }
-  
+  handleDelClick(todo: any) {
+    this.selectedTodoId = todo.id;
+    console.log("handle del:", this.selectedTodoId);
+    this.isDelModalOpen.set(true);
+  }
+  onUpdate(todo: any) {
+    console.log(`Home : ${todo.id}`);
+    this.selectedTodoId = todo.id;
+    this.selectedTodoTitle = todo.title;
+    this.selectedTodoContent = todo.content;
+    this.mode = "UPDATE";
+
+    console.log("onUpdate", this.selectedTodoId);
+    console.log("onUpdate", this.selectedTodoTitle);
+    console.log("onUpdate", this.selectedTodoContent);
+
+    // this.editModal.onEdit();
+    this.isModalOpen.set(true);
+  }
+
+  // deleteTodo(todo: Todo) {
+  //   // console.log('Todo added:', todo);
+  //   this.homeServices.deleteTodo(todo).subscribe({
+  //     next: () => {
+  //       this.toastr.success('Todo Delete Successfully');
+  //       this.getTodos();
+  //     },
+  //     error: (error) => {
+  //       console.error(`error in creating todos`, error);
+  //     }
+  //   })
+  // }
+
   getTodos() {
     console.log('home service for getting todos');
     this.homeServices.getTodos().subscribe({

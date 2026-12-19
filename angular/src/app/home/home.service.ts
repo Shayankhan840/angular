@@ -42,4 +42,10 @@ export class HomeService {
       })
       .pipe(map((res) => res.notes.data));
   }
+  deleteTodo(todo: Todo) {
+    console.log('Service: Delete todos');
+    return this.http.delete<{}>(`${this.apiUrl}/notes/${todo.id}`, {
+      withCredentials: true,
+    })
+  }
 }

@@ -1,0 +1,19 @@
+<div
+  class="modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="permission-modal-title"
+  style="position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; z-index: 2147483647 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 100vw !important; height: 100vh !important; background: rgba(0, 0, 0, 0.35);"
+>
+  <div
+    class="modal-content"
+    style="box-sizing: border-box; width: min(420px, calc(100vw - 32px)); margin: 0; padding: 24px; background: #fff; border-radius: 8px;"
+  >
+    <h2 id="permission-modal-title" style="font-size: 20px; margin-bottom: 12px;">Permission Required</h2>
+    <p style="font-size: 14px;">Do you want to grant permission?</p>
+    <div class="modal-actions d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-secondary" (click)="handleCancel()">Cancel</button>
+      <button type="button" class="btn btn-primary" (click)="deleteTodo(deleteId())">Confirm</button>
+    </div>
+  </div>
+</div>
