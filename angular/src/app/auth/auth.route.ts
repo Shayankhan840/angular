@@ -1,30 +1,35 @@
-import { Routes } from '@angular/router';
+import { Routes, CanActivateFn } from '@angular/router';
 
 import { Auth } from './auth';
 import { Login } from './login/login';
-import { Register } from './register/register';
-import { ForgetPassword } from './forget-password/forget-password';
-import { VerificationCode } from './verification-code/verification-code';
-export const authRoutes: Routes = [
+// import { Register } from './register/register';
+// import { ForgetPassword } from './forget-password/forget-password';
+// import { VerificationCode } from './verification-code/verification-code';
+// import { authGuard } from './../core/guard/auth-guard/auth-guard';
+
+export const  authRoutes: Routes = [
     {
         path: '',
         component: Auth,
         children: [
             {
                 path: '',
-                component: Login
+                component: Login,
+                // canActivate: [authGuard]
             },
             {
                 path: 'register',
-                component: Register
+                loadComponent: () => import('./register/register').then(m => m.Register)
             },
             {
                 path: 'forgot',
-                component: ForgetPassword
+                loadComponent: () => import('./forget-password/forget-password').then(m => m.ForgetPassword)
+                // component: ForgetPassword
             },
             {
                 path: 'verify',
-                component: VerificationCode
+                loadComponent: () => import('./verification-code/verification-code').then(m => m.VerificationCode)
+                // component: VerificationCode
             }
         ]
     }

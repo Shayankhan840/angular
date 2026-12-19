@@ -1,22 +1,32 @@
 <!-- Button on Home page -->
 <app-navbar></app-navbar>
-<button class="btn btn-primary" (click)="openModal()">+ Add Todo</button>
+<div class="container py-3">
 
-<div class="d-flex flex-wrap gap-3">
-  @for (todo of todos(); track todo.id) {
+  <button class="btn btn-primary mb-3" (click)="openModal()">+ Add Todo</button>
+
+  <div class="d-flex flex-wrap gap-3">
+    @for (todo of todos(); track todo.id) {
     <div class="card" style="width: 18rem">
       <div class="card-body">
-        <h5 class="card-title">{{ todo.title }}</h5>
-        <p class="card-text">{{ todo.content }}</p>
+        <h5 class="card-title">
+          {{ todo.title }}
+        </h5>
+        <p class="card-text">
+          {{ todo.content }}
+        </p>
+      </div>
+      <div class="card-footer d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
+        <button type="button" class="btn btn-sm btn-outline-danger">Delete</button>
       </div>
     </div>
-  } @empty {
+    } @empty {
     <p class="text-muted">No todos yet. Click "+ Add Todo" to create one.</p>
-  }
-</div>
-<!-- Renders the modal component only when isModalOpen() is true -->
-@if (isModalOpen()) {
+    }
+  </div>
+  <!-- Renders the modal component only when isModalOpen() is true -->
+  @if (isModalOpen()) {
   <app-add-todo-modal (close)="closeModal()" (todoAdded)="onTodoAdded($event)" />
-}
+  }
 
-<div></div>
+</div>

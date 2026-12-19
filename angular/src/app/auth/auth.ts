@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, } from '@angular/router';
 
 @Component({
   imports: [RouterOutlet],
@@ -8,8 +8,5 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './auth.html',
 })
 export class Auth {
-  count = signal(0);
-  increment() {
-    this.count.update((c) => c + 1);
-  }
+
 }

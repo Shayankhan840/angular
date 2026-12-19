@@ -13,7 +13,7 @@ import { Todo, CreateTodo } from './todo.model';
 })
 export class Home {
   isModalOpen = signal(false);
-  private homeService = inject(HomeService);
+  private homeServices = inject(HomeService);
   todos = signal<Todo[]>([]);
 
   ngOnInit(): void {
@@ -30,15 +30,15 @@ export class Home {
 
   onTodoAdded(todo: { title: string; content: string }) {
     console.log('Todo added:', todo);
-    this.homeService.createTodos(todo).subscribe({
+    this.homeServices.createTodo(todo).subscribe({
       next: (createdTodo) => {
         console.log('Todo created:', createdTodo);
         const newTodo: Todo = {
-        id: Number(createdTodo),
-        title: todo.title,
-        content: todo.content,
-      };
-        this.todos.update((todos) => [newTodo, ...todos ]);
+          id: Number(createdTodo),
+          title: todo.title,
+          content: todo.content,
+        };
+        this.todos.update((todos) => [newTodo, ...todos]);
         this.isModalOpen.set(false);
       },
       error: (error) => {
@@ -46,15 +46,22 @@ export class Home {
       },
     });
   }
+  onUpdateTodo(todo: { id: number; title: string; content: string }) {
+    console.log('Todo added:', todo);
+    this.homeServices.updateTodo(todo).subscribe({
+      next: (updatedTodo) => {
+        console.log('todo created:', updatedTodo,)
+      },
+      error: (error) => {
+        console.error(`error in creating todos`, error);
+      }
+    })
+  }
+  
   getTodos() {
     console.log('home service for getting todos');
-    this.homeService.getTodos().subscribe({
+    this.homeServices.getTodos().subscribe({
       next: (data) => {
-        // const todoList = Array.isArray(response.notes.data)
-        //   ? response
-        //   : (response.todos ?? response.notes.data ?? []);
-
-        // this.todos.set(todoList);
         this.todos.set(data);
       },
       error: (err) => {

@@ -25,4 +25,13 @@ export class AddTodoModal {
     this.todoAdded.emit({ title: this.title(), content: this.content() });
     this.close.emit();
   }
+  onEdit() {
+    if (!this.title().trim()) {
+      this.setError.set(true);
+      return;
+    }
+    console.log('submit:', this.title());
+    console.log('Content:', this.content());
+  }
+  
 }

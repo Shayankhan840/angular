@@ -19,12 +19,19 @@ export class HomeService {
   //   });
   // }
 
-  
-  createTodos(todo: CreateTodo) {
+  updateTodo(todo: Todo) {
+    console.log('Service: updating Notes');
+    return this.http.patch<{ notes?: Todo }>(`${this.apiUrl}/notes/${todo.id}`, todo, {
+      withCredentials: true,
+    })
+  }
+
+  createTodo(todo: CreateTodo) {
+    console.log('Service: updating Notes')
     return this.http
       .post<{ notes?: Todo; data?: Todo }>(`${this.apiUrl}/notes`, todo, {
         withCredentials: true,
-      }).pipe(map((res) => res.notes ?? res.data ?? (res as unknown as Todo)));
+      }).pipe(map((res) => res.notes ?? res.data));
   }
 
   getTodos() {
