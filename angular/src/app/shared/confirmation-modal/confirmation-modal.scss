@@ -1,0 +1,44 @@
+.confirmation-modal-container {
+
+    position: absolute;
+    top: 0%;
+    height: 100%;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .wrapper {
+        background-color: #0000003a;
+        position: fixed;
+        height: 100%;
+        width: 100%;
+    }
+
+    .confirmation-modal {
+        display: flex;
+        flex-direction: column;
+        z-index: 100;
+        background-color: rgb(53, 31, 133);
+        height: 200px;
+        width: 400px;
+        padding: 5px;
+
+        .heading-container {
+            background-color: brown;
+            height: 100px;
+        }
+
+        .content-container {
+            height: 100%;
+            background-color: aliceblue;
+        }
+
+        .action-container {
+            background-color: brown;
+            height: 100px;
+        }
+
+    }
+}

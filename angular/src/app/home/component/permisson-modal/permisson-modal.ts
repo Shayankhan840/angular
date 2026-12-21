@@ -29,7 +29,7 @@ export class PermissonModal {
   }
 
 
-  deleteTodo(id:number) {
+  deleteTodo(id: number) {
     console.log('Delete Todo', id);
     this.homeServices.deleteTodo({ id } as Todo).subscribe({
       next: () => {

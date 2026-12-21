@@ -5,7 +5,7 @@
   }
 
   .about-page {
-    min-height: 100vh;
+    height: calc(100vh - 56px);
     padding: 40px 24px;
     box-sizing: border-box;
     display: grid;
@@ -74,9 +74,10 @@
     </p>
 
     <div class="actions" aria-label="Account links">
-      <a class="primary" routerLink="/auth/register">Get started</a>
+      <a class="primary" routerLink="/auth/register" (click)="onStart()">Get started</a>
       <a routerLink="auth">Log in</a>
     </div>
   </main>
 </section>
 
+<app-confirmation-modal></app-confirmation-modal>

@@ -1,0 +1,19 @@
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="permission-modal-title" style="position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; z-index: 2147483647 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 100vw !important; height: 100vh !important; background: rgba(0, 0, 0, 0.35);">
+  <div class="modal-content" style="box-sizing: border-box; width: min(420px, calc(100vw - 32px)); margin: 0; padding: 24px; background: #fff; border-radius: 8px;">
+    <h2 id="permission-modal-title" style="font-size: 20px; margin-bottom: 12px;">{{heading()}}</h2>
+    <p style="font-size: 14px;">{{description()}}</p>
+    @if (details.mode === 'WARNINING') {
+    <input #reasonToggle type="checkbox" hidden>
+    <div class="modal-actions d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-secondary" (click)="reasonToggle.checked = true">Reject</button>
+      <button type="button" class="btn btn-primary">Approve</button>
+    </div>
+    <textarea class="form-control mt-3" [hidden]="!reasonToggle.checked" rows="4" aria-label="Reason" placeholder="Write your reason"></textarea>
+    } @else {
+    <div class="modal-actions d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-secondary">Cancle</button>
+      <button type="button" class="btn btn-primary">Yes</button>
+    </div>
+    }
+  </div>
+</div>
