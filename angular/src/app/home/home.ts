@@ -6,8 +6,8 @@ import { HomeService } from './home.service';
 // import { AddTodoModal } from './component/add-todo-modal/add-todo-modal';
 import { Todo, CreateTodo } from './todo.model';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
-// import {PermissonModal}
-import { PermissonModal } from './component/permisson-modal/permisson-modal';
+ import {PermissonModal} from './component/permisson-modal/permisson-modal'
+// import { PermissionModal } from '../../../src/app/shared/permission-modal/permission-modal';
 
 @Component({
   imports: [Navbar, AddTodoModal, PermissonModal],
