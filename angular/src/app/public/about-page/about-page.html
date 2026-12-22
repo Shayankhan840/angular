@@ -2,20 +2,16 @@
   <main class="about-card">
     <h1 id="about-title">A simple place for <span>your notes.</span></h1>
     <p>
-      NoteFlow keeps your ideas, plans, and reminders together, so you can capture them quickly and
-      find them when you need them.
+      NoteFlow keeps your ideas, plans, and reminders together, so you can
+      capture them quickly and find them when you need them.
     </p>
 
     <div class="actions" aria-label="Account links">
-      <a class="primary"  (click)="onClick()">Get started</a>
+      <a class="primary" (click)="onClick()">Get started</a>
       <a routerLink="auth">Log in</a>
     </div>
   </main>
 </section>
-@if (openModal()) {
-  <app-confirmation-modal
-    [data]="{ description: temp, config: temp2 }"
-    (onClose)="onClose()"
-  ></app-confirmation-modal>
+@if(openModal()){
+<app-confirmation-modal [data]="{ heading: 'Get Started' , description: 'Are you sure you want to continue?' }" (close)="onClose()" (onSubmit)="onSubmit($event)"></app-confirmation-modal>
 }
-

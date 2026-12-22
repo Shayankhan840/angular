@@ -127,7 +127,7 @@ export class Home {
     console.log('home service for getting todos');
     this.homeServices.getTodos(search).subscribe({
       next: (data) => {
-        this.todos.set(data);
+        this.todos.set(data); 
       },
       error: (err) => {
         console.error('Error fetching todos:', err);

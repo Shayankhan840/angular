@@ -8,36 +8,39 @@
 
     @if(data.heading){
     <div class="heading-container">
-        <span>
-            {{data.heading}}
-        </span>
+      <span>
+        {{data.heading}}
+      </span>
     </div>
     }
 
     <div class="content-container">
 
-        <span>{{ data.description || 'Are you sure?' }}</span>
+      <span>
+        {{ data.description || 'Are you sure?' }}</span>
 
-        @if (!data.enableInput) {
-            
-            <textarea placeholder="Reason" [formControl]="reason" ></textarea>
-        
-        }
+      @if (!data.enableInput) {
+
+      <textarea placeholder="Reason" [formControl]="reason"></textarea>
+
+      }
 
     </div>
 
 
     <div class="action-container">
 
-      <button class="primary-button" style="color: {{ data.config?.cancelButtonColor }}">
+      <button class="primary-button" style="color: {{ data.config?.cancelButtonColor }}" (click)="onClose()">
 
-        <span>{{ data.cancelButtonText || 'No' }}</span>
+        <span>
+          {{ data.cancelButtonText || 'No' }}</span>
 
       </button>
 
-      <button style="color: {{ data.config?.submitButtonColor }}">
+      <button style="color: {{ data.config?.submitButtonColor }}" (click)="onSubmitting()">
 
-        <span>{{ data.submitButtonText || 'Yes' }}</span>
+        <span>
+          {{ data.submitButtonText || 'Yes' }}</span>
 
       </button>
 

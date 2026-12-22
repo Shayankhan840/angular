@@ -13,7 +13,7 @@
         <div class="modal-body">
           <div class="mb-3">
             <label class="form-label">Title<span class="text-danger">*</span></label>
-            <input type="text" class="form-control" [class.is-invalid]="setError()" [ngModel]="title()" (ngModelChange)="title.set($event); setError.set(false)" name="title" />
+            <input #titleInput type="text" class="form-control" [class.is-invalid]="setError()" [ngModel]="title()" (ngModelChange)="title.set($event); setError.set(false)" name="title" />
             @if (setError()) {
             <div class="invalid-feedback">Title Empty</div>
             }

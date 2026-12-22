@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, output, Output } from '@angular/core';
 import { FormControl, ReactiveFormsModule, ɵInternalFormsSharedModule } from '@angular/forms';
-
+import { RouterLink } from '@angular/router';
 @Component({
   imports: [ɵInternalFormsSharedModule, ReactiveFormsModule],
   selector: 'app-confirmation-modal',
@@ -8,10 +8,10 @@ import { FormControl, ReactiveFormsModule, ɵInternalFormsSharedModule } from '@
   templateUrl: './confirmation-modal.html',
 })
 export class ConfirmationModal implements OnInit {
-
+   
   @Input() data: ConfirmationModalData = { heading: 'Get Started' } as ConfirmationModalData;
-  onClose = output<{ status: boolean, reason: string }>();
-
+  onSubmit = output<{ status: boolean, reason: string }>();
+  close = output<void>();
 
   reason = new FormControl<string>('');
 
@@ -26,10 +26,12 @@ export class ConfirmationModal implements OnInit {
       console.log(value);
     })
   }
+  onClose() {
+    this.close.emit();
+  }
 
-
-  onSubmit() {
-    this.onClose.emit({ status: true, reason: this.reason.value || '' })
+  onSubmitting() {
+    this.onSubmit.emit({ status: true, reason: this.reason.value || '' })
   }
 
 }
@@ -50,4 +52,4 @@ export interface ConfirmationModalConfig {
   cancelButtonColor?: string;
 }
 
-shayan
+

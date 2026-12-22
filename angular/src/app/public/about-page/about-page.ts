@@ -1,5 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+// import { RouterLink } from '@angular/router';
 import { ConfirmationModal, ConfirmationModalConfig } from '../../shared/confirmation-modal/confirmation-modal';
 
 @Component({
@@ -9,21 +11,27 @@ import { ConfirmationModal, ConfirmationModalConfig } from '../../shared/confirm
   templateUrl: './about-page.html',
 })
 export class AboutPage {
-onStart() {
-throw new Error('Method not implemented.');
-}
+
+  router = inject(Router);
+  onStart() {
+    throw new Error('Method not implemented.');
+  }
 
   openModal = signal<boolean>(false);
   temp: string = "shayan";
   temp2: ConfirmationModalConfig = {};
 
 
-  getData($event: { status: boolean; reason: string; }) {
-    throw new Error('Method not implemented.');
-  }
- 
-  onClose(){
+  // getData($event: { status: boolean; reason: string; }) {
+  //   throw new Error('Method not implemented.');
+  // }
+  onClose() {
     this.openModal.set(false);
+  }
+
+  onSubmit($event: { status: boolean; reason: string; }) {
+    this.openModal.set(false);
+    this.router.navigate(["/auth/register"]);
   }
 
   onClick() {
