@@ -28,7 +28,6 @@ export class AuthService {
   }
 
   isAuthenticated() {
-    // if (!!localStorage.getItem('userEmail')) confirm("shayan login first");
     return !!localStorage.getItem('userEmail');
   }
 

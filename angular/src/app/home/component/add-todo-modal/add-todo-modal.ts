@@ -10,7 +10,6 @@ import { FormsModule } from '@angular/forms';
 @Injectable({
   providedIn: 'root',
 })
-
 export class AddTodoModal {
   close = output<void>();
   todoAdded = output<{ title: string; content: string }>();
@@ -39,36 +38,36 @@ export class AddTodoModal {
 
     console.log('submit:', this.title());
     console.log('Content:', this.content());
-    console.log("id:", this.editingId());
+    console.log('id:', this.editingId());
 
     if (this.editingId()) {
-      this.todoEdit.emit({ id: this.editingId() || 0, title: this.title() || "", content: this.content() || "" })
+      this.todoEdit.emit({
+        id: this.editingId() || 0,
+        title: this.title() || '',
+        content: this.content() || '',
+      });
     } else {
       this.todoAdded.emit({ title: this.title(), content: this.content() });
     }
     this.close.emit();
   }
 
-
   onEdit() {
-    console.log('AddTodoModel: in the on edit  function')
+    console.log('AddTodoModel: in the on edit  function');
+    console.log('mode', this.data.mode);
     console.log('title:', this.data.title);
     console.log('Content:', this.data.content);
-    console.log("id", this.data.id);
+    console.log('id', this.data.id);
 
-    this.title.set(this.data.title || "")
-    this.content.set(this.data.content || "")
+    this.title.set(this.data.title || '');
+    this.content.set(this.data.content || '');
     this.editingId.set(this.data.id || 0);
   }
 }
 
-
-
-
-
 interface AddTodoModalData {
   id?: number;
   title?: string;
-  content?: string
+  content?: string;
   mode?: 'ADD' | 'UPDATE';
 }

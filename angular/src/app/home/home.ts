@@ -30,12 +30,12 @@ export class Home {
   selectedTodoContent?: string;
   mode: 'ADD' | 'UPDATE' = 'ADD';
 
-
   ngOnInit(): void {
     this.getTodos();
   }
 
   openModal() {
+    this.mode = 'ADD';
     this.isModalOpen.set(true);
   }
 
@@ -70,31 +70,33 @@ export class Home {
     console.log('Todo added:', todo);
     this.homeServices.updateTodo(todo).subscribe({
       next: (updatedTodo) => {
-        console.log('todo created:', updatedTodo,)
+        console.log('todo created:', updatedTodo);
         this.toastr.success('Todo Update Successfully');
         this.isModalOpen.set(false);
         this.getTodos();
       },
       error: (error) => {
         console.error(`error in creating todos`, error);
-      }
-    })
+      },
+    });
   }
+
   handleDelClick(todo: any) {
     this.selectedTodoId = todo.id;
-    console.log("handle del:", this.selectedTodoId);
+    console.log('handle del:', this.selectedTodoId);
     this.isDelModalOpen.set(true);
   }
+
   onUpdate(todo: any) {
     console.log(`Home : ${todo.id}`);
     this.selectedTodoId = todo.id;
     this.selectedTodoTitle = todo.title;
     this.selectedTodoContent = todo.content;
-    this.mode = "UPDATE";
+    this.mode = 'UPDATE';
 
-    console.log("onUpdate", this.selectedTodoId);
-    console.log("onUpdate", this.selectedTodoTitle);
-    console.log("onUpdate", this.selectedTodoContent);
+    console.log('onUpdate', this.selectedTodoId);
+    console.log('onUpdate', this.selectedTodoTitle);
+    console.log('onUpdate', this.selectedTodoContent);
 
     // this.editModal.onEdit();
     this.isModalOpen.set(true);
