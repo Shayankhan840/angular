@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { Todo, CreateTodo } from './todo.model';
 import { map } from 'rxjs';
+import { HttpParams } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
@@ -34,14 +35,23 @@ export class HomeService {
       }).pipe(map((res) => res.notes ?? res.data));
   }
 
-  getTodos() {
-    console.log('Service: Fetching todos');
-    return this.http
-      .get<{ notes: { data: Todo[] } }>(`${this.apiUrl}/notes`, {
+ getTodos(search: string) {
+
+  const params = new HttpParams()
+    .set('search', search);
+
+  return this.http
+    .get<{ notes: { data: Todo[] } }>(
+      `${this.apiUrl}/notes`,
+      {
+        params,
         withCredentials: true,
-      })
-      .pipe(map((res) => res.notes.data));
-  }
+      }
+    )
+    .pipe(
+      map((res) => res.notes.data)
+    );
+}
   deleteTodo(todo: Todo) {
     console.log('Service: Delete todos');
     return this.http.delete<{}>(`${this.apiUrl}/notes/${todo.id}`, {

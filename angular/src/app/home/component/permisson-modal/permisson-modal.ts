@@ -19,7 +19,6 @@ export class PermissonModal {
 
   @Input() data: DeleteTodoModalData | undefined;
 
-
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['data'] && this.data) {
       if (this.data.id) {
@@ -28,28 +27,26 @@ export class PermissonModal {
     }
   }
 
-
   deleteTodo(id: number) {
     console.log('Delete Todo', id);
     this.homeServices.deleteTodo({ id } as Todo).subscribe({
       next: () => {
         this.toastr.success('Todo Delete Successfully');
-        this.home.getTodos();
+        this.home.getTodos('');
         this.close.emit();
       },
       error: (error) => {
         console.error(`error in creating todos`, error);
         this.toastr.error('Todo Not Delete Yet');
         this.close.emit();
-      }
-    })
+      },
+    });
   }
 
   handleCancel() {
     console.log('iam running');
     this.close.emit();
   }
-
 }
 interface DeleteTodoModalData {
   id?: number;

@@ -6,11 +6,14 @@ import { HomeService } from './home.service';
 // import { AddTodoModal } from './component/add-todo-modal/add-todo-modal';
 import { Todo, CreateTodo } from './todo.model';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
- import {PermissonModal} from './component/permisson-modal/permisson-modal'
+import { PermissonModal } from './component/permisson-modal/permisson-modal';
+import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormControl } from '@angular/forms';
+import { debounceTime } from 'rxjs';
 // import { PermissionModal } from '../../../src/app/shared/permission-modal/permission-modal';
 
 @Component({
-  imports: [Navbar, AddTodoModal, PermissonModal],
+  imports: [Navbar, AddTodoModal, PermissonModal, FormsModule, ReactiveFormsModule],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
@@ -22,7 +25,6 @@ export class Home {
   isModalOpen = signal(false);
   isDelModalOpen = signal(false);
   private homeServices = inject(HomeService);
-  // private editModal = inject(AddTodoModal);
   toastr = inject(ToastrService);
   todos = signal<Todo[]>([]);
   selectedTodoId?: number;
@@ -30,8 +32,14 @@ export class Home {
   selectedTodoContent?: string;
   mode: 'ADD' | 'UPDATE' = 'ADD';
 
+  search = new FormControl('');
+
   ngOnInit(): void {
-    this.getTodos();
+    this.getTodos('');
+    this.search.valueChanges.pipe(debounceTime(500)).subscribe((value) => {
+      this.getTodos(value || '');
+    });
+    console.log('search Value:', this.search);
   }
 
   openModal() {
@@ -73,7 +81,7 @@ export class Home {
         console.log('todo created:', updatedTodo);
         this.toastr.success('Todo Update Successfully');
         this.isModalOpen.set(false);
-        this.getTodos();
+        this.getTodos('');
       },
       error: (error) => {
         console.error(`error in creating todos`, error);
@@ -115,9 +123,9 @@ export class Home {
   //   })
   // }
 
-  getTodos() {
+  getTodos(search: string) {
     console.log('home service for getting todos');
-    this.homeServices.getTodos().subscribe({
+    this.homeServices.getTodos(search).subscribe({
       next: (data) => {
         this.todos.set(data);
       },

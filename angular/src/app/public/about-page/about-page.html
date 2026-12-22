@@ -1,89 +1,21 @@
-<style>
-  :host {
-    --ink: #1f2940;
-    --green: #2c7a67;
-  }
-
-  .about-page {
-    height: calc(100vh - 56px);
-    padding: 40px 24px;
-    box-sizing: border-box;
-    display: grid;
-    place-items: center;
-    color: var(--ink);
-    background: #f7f5ef;
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  }
-
-  .about-card {
-    width: min(680px, 100%);
-  }
-
-  h1 {
-    margin: 0 0 20px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(44px, 8vw, 68px);
-    line-height: 1;
-  }
-
-  h1 span {
-    color: var(--green);
-  }
-
-  p {
-    max-width: 580px;
-    margin: 0 0 28px;
-    color: #687086;
-    font-size: 18px;
-    line-height: 1.7;
-  }
-
-  .actions {
-    display: flex;
-    gap: 12px;
-  }
-
-  .actions a {
-    padding: 12px 18px;
-    border-radius: 8px;
-    color: var(--ink);
-    border: 1px solid #ccd2ca;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .actions .primary {
-    color: white;
-    border-color: var(--green);
-    background: var(--green);
-  }
-
-  @media (max-width: 480px) {
-    .about-page {
-      padding: 24px 20px;
-    }
-
-    p {
-      font-size: 16px;
-    }
-  }
-</style>
-
 <section class="about-page" aria-labelledby="about-title">
   <main class="about-card">
     <h1 id="about-title">A simple place for <span>your notes.</span></h1>
     <p>
-      NoteFlow keeps your ideas, plans, and reminders together, so you can
-      capture them quickly and find them when you need them.
+      NoteFlow keeps your ideas, plans, and reminders together, so you can capture them quickly and
+      find them when you need them.
     </p>
 
     <div class="actions" aria-label="Account links">
-      <a class="primary" routerLink="/auth/register" (click)="onClick()">Get started</a>
+      <a class="primary"  (click)="onClick()">Get started</a>
       <a routerLink="auth">Log in</a>
     </div>
   </main>
 </section>
-@if(openModal()){
-<app-confirmation-modal [data]="{description:temp, config:temp2}" (onClose)="getData($event)"></app-confirmation-modal>
-}F
+@if (openModal()) {
+  <app-confirmation-modal
+    [data]="{ description: temp, config: temp2 }"
+    (onClose)="onClose()"
+  ></app-confirmation-modal>
+}
+
