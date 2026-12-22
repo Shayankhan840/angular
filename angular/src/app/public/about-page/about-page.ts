@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ConfirmationModal } from '../../shared/confirmation-modal/confirmation-modal';
+import { ConfirmationModal, ConfirmationModalConfig } from '../../shared/confirmation-modal/confirmation-modal';
 
 @Component({
   imports: [RouterLink, ConfirmationModal],
@@ -9,10 +9,24 @@ import { ConfirmationModal } from '../../shared/confirmation-modal/confirmation-
   templateUrl: './about-page.html',
 })
 export class AboutPage {
-  openModal = signal<boolean>(true);
+onStart() {
+throw new Error('Method not implemented.');
+}
+
+  openModal = signal<boolean>(false);
+  temp: string = "shayan";
+  temp2: ConfirmationModalConfig = {};
 
 
-  onStart() {
+  getData($event: { status: boolean; reason: string; }) {
+    throw new Error('Method not implemented.');
+  }
+ 
+  onClose(){
+    this.openModal.set(false);
+  }
+
+  onClick() {
     this.openModal.set(true);
   }
 

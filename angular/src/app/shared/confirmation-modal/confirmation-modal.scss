@@ -20,24 +20,35 @@
         display: flex;
         flex-direction: column;
         z-index: 100;
-        background-color: rgb(53, 31, 133);
-        height: 200px;
-        width: 400px;
         padding: 5px;
+        background-color: white;
 
         .heading-container {
-            background-color: brown;
-            height: 100px;
+            max-height: 100px;
+            background-color: aliceblue;
+            padding: 10px 0;
+            span{
+                font-weight: 500;
+                font-size: 18px;
+            }
         }
 
         .content-container {
             height: 100%;
-            background-color: aliceblue;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
         }
 
         .action-container {
             background-color: brown;
             height: 100px;
+            display: flex;
+            justify-content: end;
+            gap: 10px;
+
+
+            
         }
 
     }
