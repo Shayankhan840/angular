@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../auth/auth.service';
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-navbar',
   styleUrl: './navbar.scss',
   templateUrl: './navbar.html',
 })
 export class Navbar {
+  isFormOpen = signal(false);
   authService = inject(AuthService);
   private router = inject(Router);
- userEmail  = localStorage.getItem('userEmail');
- 
- // console.log(this.authService.user());
+  userEmail = localStorage.getItem('userEmail');
+
+  // console.log(this.authService.user());
 
   onLogout() {
     this.authService.logout().subscribe({
@@ -27,4 +28,9 @@ export class Navbar {
       },
     });
   }
+
+  openForm() {
+    this.router.navigate(['/prac']);
+  }
+
 }

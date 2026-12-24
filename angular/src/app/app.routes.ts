@@ -6,7 +6,7 @@ import { homeRoutes } from "./home/home.route";
 import { publicRoutes } from "./public/public.route";
 import { authGuard } from "./core/guard/auth-guard/auth-guard";
 import { guestGuard } from './core/guard/guest.guard'
-
+import { pracRoutes } from './practice/prac.route';
 export const routes: Routes = [
   {
     path: "auth",
@@ -19,6 +19,10 @@ export const routes: Routes = [
     children: homeRoutes,
     canActivate: [authGuard]
 
+  },
+  {
+    path: "prac",
+    children: pracRoutes,
   },
   {
     path: "",

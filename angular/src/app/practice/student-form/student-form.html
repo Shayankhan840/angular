@@ -1,0 +1,40 @@
+<div class="main-container">
+  <form [formGroup]="studentRegistrationForm">
+    <h3>Student Form</h3>
+    @let name = studentRegistrationForm.controls.name;
+    @let email = studentRegistrationForm.controls.email;
+    @let age = studentRegistrationForm.controls.age;
+
+    <div class="inputs-container">
+
+      <label for="name">Name</label>
+      <input id="name" formControlName="name" type="text" placeholder="Student Name">
+      @if (name.touched && name.hasError('required')) {
+      <small>Name is required</small>
+      } @else if (name.touched && name.hasError('minlength')) {
+      <small>Name should be at least 3 characters</small>
+      }
+
+      <label for="email">Email</label>
+      <input id="email" formControlName="email" type="email" placeholder="Student Email">
+      @if (email.touched && email.hasError('required')) {
+      <small>Email is required</small>
+      } @else if (email.touched && email.hasError('minlength')) {
+      <small>Email should be at least 10 characters long</small>
+      }
+
+      <label for="age">Age</label>
+      <input id="age" formControlName="age" type="number" placeholder="Student Age">
+      @if (age.touched && age.hasError('required')) {
+      <small>Age is required</small>
+      } @else if (age.touched && age.hasError('min')) {
+      <small>Age should be at least 18</small>
+      }
+
+    </div>
+    <div class="button-container" >
+      <button type="submit" (click)="getValues()" [disabled]="studentRegistrationForm.invalid">Submit</button>
+    </div>
+
+  </form>
+</div>

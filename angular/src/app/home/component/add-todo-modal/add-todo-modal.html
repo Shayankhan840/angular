@@ -5,7 +5,9 @@
   <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">{{ data.mode === 'ADD' ? 'Add' : 'Update' }} Todo</h5>
+        <h5 class="modal-title">
+          {{ data.mode === 'ADD' ? 'Add' : 'Update' }} Todo
+        </h5>
         <button type="button" class="btn-close" (click)="close.emit()"></button>
       </div>
 
@@ -26,7 +28,8 @@
 
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" (click)="close.emit()">Close</button>
-          <button type="submit" class="btn btn-primary">{{ data.mode === 'ADD' ? "Add" : "Update"}}</button>
+          <button type="submit" class="btn btn-primary">
+            {{ data.mode === 'ADD' ? "Add" : "Update"}}</button>
         </div>
       </form>
     </div>
