@@ -22,14 +22,9 @@ export class StudentForm {
     console.log("Email:", this.studentRegistrationForm.controls.email.value)
     console.log("Age:", this.studentRegistrationForm.controls.age.value)
 
-
     this.studentRegistrationForm.reset();
-
-    // this.studentRegistrationForm.controls.name.setValue("");
-    // this.studentRegistrationForm.controls.email.setValue("");
-    // this.studentRegistrationForm.controls.age.setValue("");
-
   }
+
 
 
 }

@@ -2,10 +2,10 @@ import { Component, signal, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 // import { RouterLink } from '@angular/router';
-import { ConfirmationModal, ConfirmationModalConfig } from '../../shared/confirmation-modal/confirmation-modal';
-
+import { ConfirmationModel } from '../../shared/confirmation-model/confirmation-model';
+// ConfirmationModalConfig
 @Component({
-  imports: [RouterLink, ConfirmationModal],
+  imports: [RouterLink, ConfirmationModel],
   selector: 'app-about-page',
   styleUrl: './about-page.scss',
   templateUrl: './about-page.html',
@@ -18,8 +18,7 @@ export class AboutPage {
   }
 
   openModal = signal<boolean>(false);
-  temp: string = "shayan";
-  temp2: ConfirmationModalConfig = {};
+
 
 
   // getData($event: { status: boolean; reason: string; }) {
