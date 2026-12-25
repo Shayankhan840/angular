@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ConfirmationModal } from './confirmation-modal';
+import { StudentForm } from './student-form';
 
-describe('ConfirmationModal', () => {
-  let component: ConfirmationModal;
-  let fixture: ComponentFixture<ConfirmationModal>;
+describe('StudentForm', () => {
+  let component: StudentForm;
+  let fixture: ComponentFixture<StudentForm>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ConfirmationModal],
+      imports: [StudentForm],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ConfirmationModal);
+    fixture = TestBed.createComponent(StudentForm);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

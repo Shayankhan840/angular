@@ -1,0 +1,23 @@
+<div class="main-container">
+
+  <div class="inner-container" [style.height.percent]="config()?.height || null" [style.width.px]="config()?.width || null">
+    @if(true){
+    <div class=" heading">
+      <span>{{data()?.heading || "Heading"}}</span>
+    </div>
+    }
+    <div class="description">
+      <span>{{data()?.description || "Are you sure you want this?"}}</span>
+    </div>
+
+    <div class="reason">
+      <textarea placeholder="reason" [formControl]="reason"></textarea>
+    </div>
+
+
+    <div class="button-container">
+      <button class="btn1" [style.background-Color]="config()?.prmiaryButton || null" (click)="onAction(true)">Yes</button>
+      <button class="btn2" [style.background-Color]="config()?.secondryButton || null" (click)="onAction(false)">No</button>
+    </div>
+  </div>
+</div>

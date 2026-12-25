@@ -5,7 +5,9 @@
   <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">{{ data.mode === 'ADD' ? 'Add' : 'Update' }} Todo</h5>
+        <h5 class="modal-title">
+          {{ data.mode === 'ADD' ? 'Add' : 'Update' }} Todo
+        </h5>
         <button type="button" class="btn-close" (click)="close.emit()"></button>
       </div>
 
@@ -13,7 +15,7 @@
         <div class="modal-body">
           <div class="mb-3">
             <label class="form-label">Title<span class="text-danger">*</span></label>
-            <input type="text" class="form-control" [class.is-invalid]="setError()" [ngModel]="title()" (ngModelChange)="title.set($event); setError.set(false)" name="title" />
+            <input #titleInput type="text" class="form-control" [class.is-invalid]="setError()" [ngModel]="title()" (ngModelChange)="title.set($event); setError.set(false)" name="title" />
             @if (setError()) {
             <div class="invalid-feedback">Title Empty</div>
             }
@@ -26,7 +28,8 @@
 
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" (click)="close.emit()">Close</button>
-          <button type="submit" class="btn btn-primary">{{ data.mode === 'ADD' ? "Add" : "Update"}}</button>
+          <button type="submit" class="btn btn-primary">
+            {{ data.mode === 'ADD' ? "Add" : "Update"}}</button>
         </div>
       </form>
     </div>

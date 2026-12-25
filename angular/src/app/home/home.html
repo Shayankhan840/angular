@@ -11,42 +11,33 @@
 
   <div class="d-flex flex-wrap gap-3">
     @for (todo of todos(); track todo.id) {
-      <div class="card flex-fill flex-sm-grow-0" style="width: 18rem">
-        <div class="card-body">
-          <h5 class="card-title">
-            {{ todo.title }}
-          </h5>
-          <p class="card-text">
-            {{ todo.content }}
-          </p>
-        </div>
-        <div class="card-footer d-flex justify-content-end gap-2">
-          <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onUpdate(todo)">
-            Edit
-          </button>
-          <button
-            type="button"
-            class="btn btn-sm btn-outline-danger"
-            (click)="handleDelClick(todo)"
-          >
-            Delete
-          </button>
-        </div>
+    <div class="card flex-fill flex-sm-grow-0" style="width: 18rem">
+      <div class="card-body">
+        <h5 class="card-title">
+          {{ todo.title }}
+        </h5>
+        <p class="card-text">
+          {{ todo.content }}
+        </p>
       </div>
+      <div class="card-footer d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onUpdate(todo)">
+          Edit
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="handleDelClick(todo)">
+          Delete
+        </button>
+      </div>
+    </div>
     } @empty {
-      <p class="text-muted">No todos yet. Click "+ Add Todo" to create one.</p>
+    <p class="text-muted">No todos yet. Click "+ Add Todo" to create one.</p>
     }
   </div>
   <!-- Renders the modal component only when isModalOpen() is true -->
   @if (isModalOpen()) {
-    <app-add-todo-modal
-      [data]="{ id: selectedTodoId, title: selectedTodoTitle, content: selectedTodoContent, mode }"
-      (close)="closeModal()"
-      (todoAdded)="onTodoAdded($event)"
-      (todoEdit)="updateTodo($event)"
-    />
+  <app-add-todo-modal [data]="{ id: selectedTodoId, title: selectedTodoTitle, content: selectedTodoContent, mode }" (close)="closeModal()" (todoAdded)="onTodoAdded($event)" (todoEdit)="updateTodo($event)" /* (output)="outputCalled()" */ />
   }
   @if (isDelModalOpen()) {
-    <app-permisson-modal [data]="{ id: selectedTodoId }" (close)="closeDelModal()" />
+  <app-confirmation-model (close)="closeDelModal($event)" />
   }
 </div>

@@ -15,7 +15,6 @@ export class Login {
   private router = inject(Router);
   email: string = '';
   password: string = '';
-  // userEmail: any = '';
   errorMessage = signal<string>(''); //signal track only specific  values not the entire html
   isLoading = signal<boolean>(false);
 

@@ -9,11 +9,11 @@ import { ToastrService } from '@iqx-limited/ngx-toastr';
 import { PermissonModal } from './component/permisson-modal/permisson-modal';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
-import { debounceTime } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 // import { PermissionModal } from '../../../src/app/shared/permission-modal/permission-modal';
-
+import { ConfirmationModel } from '../shared/confirmation-model/confirmation-model'
 @Component({
-  imports: [Navbar, AddTodoModal, PermissonModal, FormsModule, ReactiveFormsModule],
+  imports: [Navbar, AddTodoModal, ConfirmationModel, FormsModule, ReactiveFormsModule],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
@@ -30,13 +30,17 @@ export class Home {
   selectedTodoId?: number;
   selectedTodoTitle?: string;
   selectedTodoContent?: string;
+  response = signal<{ reason: string, result: boolean }>({ reason: '', result: false, });
   mode: 'ADD' | 'UPDATE' = 'ADD';
+
+  reason?: string;
+  result?: boolean;
 
   search = new FormControl('');
 
   ngOnInit(): void {
     this.getTodos('');
-    this.search.valueChanges.pipe(debounceTime(500)).subscribe((value) => {
+    this.search.valueChanges.pipe(debounceTime(500), distinctUntilChanged()).subscribe((value) => {
       this.getTodos(value || '');
     });
     console.log('search Value:', this.search);
@@ -50,8 +54,16 @@ export class Home {
   closeModal() {
     this.isModalOpen.set(false);
   }
-  closeDelModal() {
+
+  closeDelModal(data: any) {
+    this.reason = data.reason;
+    this.result = data.result;
+    console.log("Result:", this.result);
+    console.log("Reason:", this.reason);
     this.isDelModalOpen.set(false);
+    if (this.result) {
+      this.deleteTodo({ id: this.selectedTodoId } as Todo);
+    }
   }
 
   onTodoAdded(todo: { title: string; content: string }) {
@@ -74,7 +86,7 @@ export class Home {
     });
   }
 
-  updateTodo(todo: { id: number; title: string; content: string }) {
+  updateTodo(todo: Todo) {
     console.log('Todo added:', todo);
     this.homeServices.updateTodo(todo).subscribe({
       next: (updatedTodo) => {
@@ -110,18 +122,18 @@ export class Home {
     this.isModalOpen.set(true);
   }
 
-  // deleteTodo(todo: Todo) {
-  //   // console.log('Todo added:', todo);
-  //   this.homeServices.deleteTodo(todo).subscribe({
-  //     next: () => {
-  //       this.toastr.success('Todo Delete Successfully');
-  //       this.getTodos();
-  //     },
-  //     error: (error) => {
-  //       console.error(`error in creating todos`, error);
-  //     }
-  //   })
-  // }
+  deleteTodo(todo: Todo) {
+    // console.log('Todo added:', todo);
+    this.homeServices.deleteTodo(todo).subscribe({
+      next: () => {
+        this.toastr.success('Todo Delete Successfully');
+        this.getTodos("");
+      },
+      error: (error) => {
+        console.error(`error in creating todos`, error);
+      }
+    })
+  }
 
   getTodos(search: string) {
     console.log('home service for getting todos');

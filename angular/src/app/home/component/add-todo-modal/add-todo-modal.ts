@@ -1,4 +1,4 @@
-import { Component, Input, output, signal, Injectable, SimpleChanges } from '@angular/core';
+import { Component, Input, output, signal, Injectable, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -21,6 +21,12 @@ export class AddTodoModal {
   content = signal('');
   editingId = signal<number>(this.data.id || 0);
   setError = signal<boolean>(false);
+
+@ViewChild('titleInput') titleInput!: ElementRef<HTMLInputElement>;
+
+ngAfterViewInit() {
+  this.titleInput.nativeElement.focus();
+}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['data'] && this.data) {
