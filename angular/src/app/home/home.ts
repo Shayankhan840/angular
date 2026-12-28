@@ -66,13 +66,13 @@ export class Home {
     }
   }
 
-  onTodoAdded(todo: { title: string; content: string }) {
+  onTodoAdded(todo: { title: string; content: string, id: number }) {
     console.log('Todo added:', todo);
     this.homeServices.createTodo(todo).subscribe({
       next: (createdTodo) => {
         console.log('Todo created:', createdTodo);
         const newTodo: Todo = {
-          id: Number(createdTodo),
+          id: Number(todo.id),
           title: todo.title,
           content: todo.content,
         };

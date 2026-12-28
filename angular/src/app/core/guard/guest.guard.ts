@@ -15,6 +15,7 @@ export const guestGuard: CanActivateFn = () => {
 
         toastr.error('you are already login');
         return router.navigate(["/home"]);
+
     }
 
     console.log("isn't authenticated");
