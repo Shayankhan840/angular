@@ -10,6 +10,7 @@ import { User } from '../auth.model';
   styleUrl: './register.scss',
   templateUrl: './register.html',
 })
+
 export class Register {
   private authService = inject(AuthService);
   private router = inject(Router);
