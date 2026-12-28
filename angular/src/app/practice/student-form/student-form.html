@@ -8,7 +8,7 @@
     <div class="inputs-container">
 
       <label for="name">Name</label>
-      <input id="name"  formControlName="w" [formControl]="studentRegistrationForm.controls.name" type="text" placeholder="Student Name">
+      <input id="name" [formControl]="studentRegistrationForm.controls.name" type="text" placeholder="Student Name">
       @if (name.touched && name.hasError('required')) {
       <small>Name is required</small>
       } @else if (name.touched && name.hasError('minlength')) {
@@ -32,8 +32,8 @@
       }
 
     </div>
-    <div class="button-container" >
-      <button type="submit" (click)="getValues()" [disabled]="studentRegistrationForm.invalid" >Submit</button>
+    <div class="button-container">
+      <button type="submit" (click)="getValues()" [disabled]="studentRegistrationForm.invalid">Submit</button>
     </div>
 
   </form>

@@ -1,42 +1,47 @@
 import { Component, inject, signal, Injectable } from '@angular/core';
-// import { RouterOutlet } from '@angular/router';
 import { Navbar } from './component/navbar/navbar';
 import { AddTodoModal } from './component/add-todo-modal/add-todo-modal';
 import { HomeService } from './home.service';
-// import { AddTodoModal } from './component/add-todo-modal/add-todo-modal';
 import { Todo, CreateTodo } from './todo.model';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import { PermissonModal } from './component/permisson-modal/permisson-modal';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
-// import { PermissionModal } from '../../../src/app/shared/permission-modal/permission-modal';
 import { ConfirmationModel } from '../shared/confirmation-model/confirmation-model'
+
 @Component({
   imports: [Navbar, AddTodoModal, ConfirmationModel, FormsModule, ReactiveFormsModule],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
+
 @Injectable({
   providedIn: 'root',
 })
+
 export class Home {
+
+  private homeServices = inject(HomeService);
+  toaster = inject(ToastrService);
+
   isModalOpen = signal(false);
   isDelModalOpen = signal(false);
-  private homeServices = inject(HomeService);
-  toastr = inject(ToastrService);
   todos = signal<Todo[]>([]);
+  response = signal<{ reason: string, result: boolean }>({ reason: '', result: false, });
+
   selectedTodoId?: number;
   selectedTodoTitle?: string;
   selectedTodoContent?: string;
-  response = signal<{ reason: string, result: boolean }>({ reason: '', result: false, });
-  mode: 'ADD' | 'UPDATE' = 'ADD';
-
   reason?: string;
   result?: boolean;
+  mode: 'ADD' | 'UPDATE' = 'ADD';
 
   search = new FormControl('');
+
+
+
 
   ngOnInit(): void {
     this.getTodos('');
@@ -66,18 +71,18 @@ export class Home {
     }
   }
 
-  onTodoAdded(todo: { title: string; content: string, id: number }) {
+  onTodoAdded(todo: { title: string; content: string }) {
     console.log('Todo added:', todo);
     this.homeServices.createTodo(todo).subscribe({
-      next: (createdTodo) => {
-        console.log('Todo created:', createdTodo);
+      next: (createdTodoId) => {
+        console.log('Todo created:', createdTodoId);
         const newTodo: Todo = {
-          id: Number(todo.id),
+          id: Number(createdTodoId),
           title: todo.title,
           content: todo.content,
         };
         this.todos.update((todos) => [newTodo, ...todos]);
-        this.toastr.success('Todo Added Successfully');
+        this.toaster.success('Todo Added Successfully');
         this.isModalOpen.set(false);
       },
       error: (error) => {
@@ -91,7 +96,7 @@ export class Home {
     this.homeServices.updateTodo(todo).subscribe({
       next: (updatedTodo) => {
         console.log('todo created:', updatedTodo);
-        this.toastr.success('Todo Update Successfully');
+        this.toaster.success('Todo Update Successfully');
         this.isModalOpen.set(false);
         this.getTodos('');
       },
@@ -126,7 +131,7 @@ export class Home {
     // console.log('Todo added:', todo);
     this.homeServices.deleteTodo(todo).subscribe({
       next: () => {
-        this.toastr.success('Todo Delete Successfully');
+        this.toaster.success('Todo Delete Successfully');
         this.getTodos("");
       },
       error: (error) => {

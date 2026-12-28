@@ -29,29 +29,31 @@ export class HomeService {
 
   createTodo(todo: CreateTodo) {
     console.log('Service: updating Notes')
+
     return this.http
       .post<{ notes?: Todo; data?: Todo }>(`${this.apiUrl}/notes`, todo, {
         withCredentials: true,
       }).pipe(map((res) => res.notes ?? res.data));
+
   }
 
- getTodos(search: string) {
+  getTodos(search: string) {
 
-  const params = new HttpParams()
-    .set('search', search);
+    const params = new HttpParams()
+      .set('search', search);
 
-  return this.http
-    .get<{ notes: { data: Todo[] } }>(
-      `${this.apiUrl}/notes`,
-      {
-        params,
-        withCredentials: true,
-      }
-    )
-    .pipe(
-      map((res) => res.notes.data)
-    );
-}
+    return this.http
+      .get<{ notes: { data: Todo[] } }>(
+        `${this.apiUrl}/notes`,
+        {
+          params,
+          withCredentials: true,
+        }
+      )
+      .pipe(
+        map((res) => res.notes.data)
+      );
+  }
   deleteTodo(todo: Todo) {
     console.log('Service: Delete todos');
     return this.http.delete<{}>(`${this.apiUrl}/notes/${todo.id}`, {

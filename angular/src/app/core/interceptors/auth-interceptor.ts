@@ -10,7 +10,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const toast = inject(ToastrService);
   const router = inject(Router);
   // 1. Prepend baseUrl automatically if a relative path like '/auth/login' is passed
-  const url = req.url.startsWith('http') ? req.url : `${environment.apiUrl}${req.url}`;
+  const url = req.url.startsWith(environment.apiUrl) ? req.url : `${environment.apiUrl}${req.url}`;
 
   // 2. Clone the request to attach baseUrl and withCredentials globally
   const modifiedReq = req.clone({
