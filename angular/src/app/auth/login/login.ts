@@ -18,11 +18,11 @@ export class Login {
   errorMessage = signal<string>(''); //signal track only specific  values not the entire html
   isLoading = signal<boolean>(false);
 
- 
+
   onSubmit() {
     // event.preventDefault();
     console.log('Email:', this.email);
-    console.log('Password:', this.password);
+    // console.log('Password:', this.password);
     if (this.email.trim() === '' || this.password.trim() === '') {
       this.errorMessage.set('Email and password are required.');
       return;
@@ -35,10 +35,10 @@ export class Login {
     this.authService.login(user).subscribe({
       next: (response) => {
         console.log('Login successful:', response);
-        this.router.navigate(['/home']);
-        localStorage.setItem('userEmail',this.email);
-        this.isLoading.set(false);
         this.authService.setUser(this.email);
+        this.router.navigate(['/home']);
+        this.isLoading.set(false);
+        // localStorage.setItem('userEmail',this.email);
         // this.onLogin();
       },
       error: (error) => {

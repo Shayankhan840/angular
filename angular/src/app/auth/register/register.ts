@@ -21,7 +21,7 @@ export class Register {
   // event.preventDefault();
   onSubmit() {
     console.log('Email:', this.email);
-    console.log('Password:', this.password);
+    // console.log('Password:', this.password);
     if (this.email.trim() === '' || this.password.trim() === '') {
       this.errorMessage.set('Email and password are required.');
       return;
