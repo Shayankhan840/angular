@@ -6,7 +6,7 @@ import { environment } from '../../../../environments/environment';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 
 
-export const authInterceptor: HttpInterceptorFn = (req, next){
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const toast = inject(ToastrService);
   const router = inject(Router);
   // 1. Prepend baseUrl automatically if a relative path like '/auth/login' is passed

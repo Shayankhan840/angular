@@ -17,8 +17,8 @@ export const guestGuard: CanActivateFn = () => {
         return router.navigate(["/home"]);
     }
 
-
     console.log("isn't authenticated");
-
     return true;
 };
+
+
