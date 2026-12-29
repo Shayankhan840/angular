@@ -31,9 +31,10 @@ export class HomeService {
     console.log('Service: updating Notes')
 
     return this.http
-      .post<{ notes?: Todo; data?: Todo }>(`${this.apiUrl}/notes`, todo, {
+      .post<{ notes?: number | string; data?: number | string }>(`${this.apiUrl}/notes`, todo, {
         withCredentials: true,
-      }).pipe(map((res) => res.notes ?? res.data));
+      })
+      .pipe(map((res) => Number(res.notes ?? res.data)));
 
   }
 

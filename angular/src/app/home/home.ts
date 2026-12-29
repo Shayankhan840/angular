@@ -77,7 +77,7 @@ export class Home {
       next: (createdTodoId) => {
         console.log('Todo created:', createdTodoId);
         const newTodo: Todo = {
-          id: Number(createdTodoId),
+          id: createdTodoId,
           title: todo.title,
           content: todo.content,
         };
