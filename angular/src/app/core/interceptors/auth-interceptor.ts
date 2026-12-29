@@ -4,12 +4,14 @@ import { Router } from '@angular/router';
 import { catchError, EMPTY, throwError } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
+import { AuthService } from '../../auth/auth.service';
 
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const toast = inject(ToastrService);
   const router = inject(Router);
-  // 1. Prepend baseUrl automatically if a relative path like '/auth/login' is passed
+  const authService = inject(AuthService);
+  // 1. Prepend baseUrl automatically if a relative path like '/auth/sign-in' is passed
   const url = req.url.startsWith(environment.apiUrl) ? req.url : `${environment.apiUrl}${req.url}`;
 
   // 2. Clone the request to attach baseUrl and withCredentials globally
@@ -22,8 +24,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(modifiedReq).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401 && !req.url.includes('/auth/sign-in')) {
-        toast.error('Your session has expired. Please log in again.');
-        localStorage.removeItem('userEmail');
+        if (!req.url.includes('/auth/sign-out')) {
+          toast.error('Your session has expired. Please log in again.');
+        }
+        authService.setUser(null);
         router.navigate(['/auth']);
         return EMPTY;
       }
