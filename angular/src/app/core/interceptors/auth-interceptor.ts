@@ -8,6 +8,11 @@ import { AuthService } from '../../auth/auth.service';
 
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const isFullUrl = req.url.startsWith('http://') || req.url.startsWith('https://');
+  if (isFullUrl && !req.url.startsWith(environment.apiUrl)) {
+    return next(req);
+  }
+
   const toast = inject(ToastrService);
   const router = inject(Router);
   const authService = inject(AuthService);
