@@ -20,9 +20,6 @@ export class Login {
 
 
   onSubmit() {
-    // event.preventDefault();
-    console.log('Email:', this.email);
-    // console.log('Password:', this.password);
     if (this.email.trim() === '' || this.password.trim() === '') {
       this.errorMessage.set('Email and password are required.');
       return;
@@ -34,12 +31,9 @@ export class Login {
     };
     this.authService.login(user).subscribe({
       next: (response) => {
-        console.log('Login successful:', response);
         this.authService.setUser(this.email);
         this.router.navigate(['/home']);
         this.isLoading.set(false);
-        // localStorage.setItem('userEmail',this.email);
-        // this.onLogin();
       },
       error: (error) => {
         console.error('Login failed:', error);
