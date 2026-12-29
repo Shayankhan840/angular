@@ -10,7 +10,7 @@ import { ReactiveFormsModule, FormControl, FormGroup, Validators, ɵInternalForm
 })
 export class StudentForm {
 
-  studentRegistrationForm = new FormGroup({
+  registrationForm = new FormGroup({
     name: new FormControl("", [Validators.minLength(3), Validators.required]),
     email: new FormControl("", [Validators.minLength(8), Validators.required]),
     age: new FormControl("", [Validators.min(18), Validators.required])
@@ -18,11 +18,11 @@ export class StudentForm {
 
 
   getValues() {
-    console.log("Name:", this.studentRegistrationForm.controls.name.value)
-    console.log("Email:", this.studentRegistrationForm.controls.email.value)
-    console.log("Age:", this.studentRegistrationForm.controls.age.value)
+    console.log("Name:", this.registrationForm.controls.name.value)
+    console.log("Email:", this.registrationForm.controls.email.value)
+    console.log("Age:", this.registrationForm.controls.age.value)
 
-    this.studentRegistrationForm.reset();
+    this.registrationForm.reset();
   }
 
 
