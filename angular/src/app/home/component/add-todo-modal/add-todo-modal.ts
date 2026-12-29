@@ -22,11 +22,11 @@ export class AddTodoModal {
   editingId = signal<number>(this.data.id || 0);
   setError = signal<boolean>(false);
 
-@ViewChild('titleInput') titleInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('titleInput') titleInput!: ElementRef<HTMLInputElement>;
 
-ngAfterViewInit() {
-  this.titleInput.nativeElement.focus();
-}
+  ngAfterViewInit() {
+    this.titleInput.nativeElement.focus();
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['data'] && this.data) {
@@ -55,7 +55,7 @@ ngAfterViewInit() {
     } else {
       this.todoAdded.emit({ title: this.title(), content: this.content() });
     }
-    this.close.emit();
+    // this.close.emit();
   }
 
   onEdit() {

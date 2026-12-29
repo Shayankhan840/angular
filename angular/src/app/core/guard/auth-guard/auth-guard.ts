@@ -20,5 +20,5 @@ export const authGuard: CanActivateFn = () => {
   console.log("isn't authenticated");
 
   toastr.error('please login first');
-  return router.navigate(["/auth"]);
+  return router.createUrlTree(["/auth"]);
 };

@@ -14,7 +14,7 @@ export const guestGuard: CanActivateFn = () => {
     if (authService.isAuthenticated()) {
 
         toastr.error('you are already login');
-        return router.navigate(["/home"]);
+        return router.createUrlTree(["/home"]);
 
     }
 
