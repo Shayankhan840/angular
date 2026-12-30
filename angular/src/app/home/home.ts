@@ -32,11 +32,9 @@ export class Home {
   response = signal<{ reason: string, result: boolean }>({ reason: '', result: false, });
 
   selectedTodoId?: number;
-  selectedTodoTitle?: string;
-  selectedTodoContent?: string;
+  selectedTodo: Todo | null = null;
   reason?: string;
   result?: boolean;
-  mode: 'ADD' | 'UPDATE' = 'ADD';
 
   search = new FormControl('');
 
@@ -52,7 +50,7 @@ export class Home {
   }
 
   openModal() {
-    this.mode = 'ADD';
+    this.selectedTodo = null;
     this.isModalOpen.set(true);
   }
 
@@ -112,16 +110,11 @@ export class Home {
     this.isDelModalOpen.set(true);
   }
 
-  onUpdate(todo: any) {
+  onUpdate(todo: Todo) {
     console.log(`Home : ${todo.id}`);
-    this.selectedTodoId = todo.id;
-    this.selectedTodoTitle = todo.title;
-    this.selectedTodoContent = todo.content;
-    this.mode = 'UPDATE';
+    this.selectedTodo = todo;
 
-    console.log('onUpdate', this.selectedTodoId);
-    console.log('onUpdate', this.selectedTodoTitle);
-    console.log('onUpdate', this.selectedTodoContent);
+    console.log('onUpdate', this.selectedTodo);
 
     // this.editModal.onEdit();
     this.isModalOpen.set(true);

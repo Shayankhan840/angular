@@ -35,7 +35,7 @@
   </div>
   <!-- Renders the modal component only when isModalOpen() is true -->
   @if (isModalOpen()) {
-  <app-add-todo-modal [data]="{ id: selectedTodoId, title: selectedTodoTitle, content: selectedTodoContent, mode }" (close)="closeModal()" (todoAdded)="onTodoAdded($event)" (todoEdit)="updateTodo($event)" /* (output)="outputCalled()" */ />
+  <app-add-todo-modal [data]="selectedTodo" (close)="closeModal()" (todoAdded)="onTodoAdded($event)" (todoEdit)="updateTodo($event)" />
   }
   @if (isDelModalOpen()) {
   <app-confirmation-model (close)="closeDelModal($event)" />

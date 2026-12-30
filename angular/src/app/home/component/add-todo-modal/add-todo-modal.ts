@@ -1,5 +1,6 @@
 import { Component, Input, output, signal, Injectable, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Todo } from '../../todo.model';
 
 @Component({
   imports: [FormsModule],
@@ -15,11 +16,11 @@ export class AddTodoModal {
   todoAdded = output<{ title: string; content: string }>();
   todoEdit = output<{ id: number; title: string; content: string }>();
 
-  @Input() data: AddTodoModalData = { mode: 'ADD' };
+  @Input() data: Todo | null = null;
 
   title = signal('');
   content = signal('');
-  editingId = signal<number>(this.data.id || 0);
+  editingId = signal<number>(0);
   setError = signal<boolean>(false);
 
   @ViewChild('titleInput') titleInput!: ElementRef<HTMLInputElement>;
@@ -30,9 +31,7 @@ export class AddTodoModal {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['data'] && this.data) {
-      if (this.data.mode === 'UPDATE') {
-        this.onEdit();
-      }
+      this.onEdit();
     }
   }
 
@@ -59,8 +58,8 @@ export class AddTodoModal {
   }
 
   onEdit() {
+    if (!this.data) return;
     console.log('AddTodoModel: in the on edit  function');
-    console.log('mode', this.data.mode);
     console.log('title:', this.data.title);
     console.log('Content:', this.data.content);
     console.log('id', this.data.id);
@@ -69,11 +68,4 @@ export class AddTodoModal {
     this.content.set(this.data.content || '');
     this.editingId.set(this.data.id || 0);
   }
-}
-
-interface AddTodoModalData {
-  id?: number;
-  title?: string;
-  content?: string;
-  mode?: 'ADD' | 'UPDATE';
 }
