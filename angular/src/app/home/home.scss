@@ -34,4 +34,19 @@
       outline: none;
     }
   }
+
+  .plan-status {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #57606a;
+
+    a {
+      color: #2c7a67;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
 }
