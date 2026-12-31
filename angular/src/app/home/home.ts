@@ -8,10 +8,12 @@ import { PermissonModal } from './component/permisson-modal/permisson-modal';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { RouterLink } from '@angular/router';
 import { ConfirmationModel } from '../shared/confirmation-model/confirmation-model'
+import { CreditsService } from '../credits/credits.service';
 
 @Component({
-  imports: [Navbar, AddTodoModal, ConfirmationModel, FormsModule, ReactiveFormsModule],
+  imports: [Navbar, AddTodoModal, ConfirmationModel, FormsModule, ReactiveFormsModule, RouterLink],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
@@ -24,11 +26,13 @@ import { ConfirmationModel } from '../shared/confirmation-model/confirmation-mod
 export class Home {
 
   private homeServices = inject(HomeService);
+  readonly creditsService = inject(CreditsService);
   toaster = inject(ToastrService);
 
   isModalOpen = signal(false);
   isDelModalOpen = signal(false);
   todos = signal<Todo[]>([]);
+  readonly totalTodosCount = signal(0);
   response = signal<{ reason: string, result: boolean }>({ reason: '', result: false, });
 
   selectedTodoId?: number;
@@ -50,6 +54,10 @@ export class Home {
   }
 
   openModal() {
+    if (!this.creditsService.canCreateTodo(this.totalTodosCount())) {
+      this.toaster.error('Free plan allows up to 10 todos. Upgrade your plan to add more.');
+      return;
+    }
     this.selectedTodo = null;
     this.isModalOpen.set(true);
   }
@@ -70,6 +78,10 @@ export class Home {
   }
 
   onTodoAdded(todo: { title: string; content: string }) {
+    if (!this.creditsService.canCreateTodo(this.totalTodosCount())) {
+      this.toaster.error('Free plan allows up to 10 todos. Upgrade your plan to add more.');
+      return;
+    }
     console.log('Todo added:', todo);
     this.homeServices.createTodo(todo).subscribe({
       next: (createdTodoId) => {
@@ -80,6 +92,7 @@ export class Home {
           content: todo.content,
         };
         this.todos.update((todos) => [newTodo, ...todos]);
+        this.totalTodosCount.update((count) => count + 1);
         this.toaster.success('Todo Added Successfully');
         this.isModalOpen.set(false);
       },
@@ -90,6 +103,10 @@ export class Home {
   }
 
   updateTodo(todo: Todo) {
+    if (!this.creditsService.canEditTodos()) {
+      this.toaster.error('Editing todos is not available on the Free plan.');
+      return;
+    }
     console.log('Todo added:', todo);
     this.homeServices.updateTodo(todo).subscribe({
       next: (updatedTodo) => {
@@ -111,6 +128,10 @@ export class Home {
   }
 
   onUpdate(todo: Todo) {
+    if (!this.creditsService.canEditTodos()) {
+      this.toaster.error('Editing todos is not available on the Free plan.');
+      return;
+    }
     console.log(`Home : ${todo.id}`);
     this.selectedTodo = todo;
 
@@ -136,8 +157,11 @@ export class Home {
   getTodos(search: string) {
     console.log('home service for getting todos');
     this.homeServices.getTodos(search).subscribe({
-      next: (data) => {
-        this.todos.set(data);
+      next: (notes) => {
+        this.todos.set(notes.data);
+        if (!search.trim()) {
+          this.totalTodosCount.set(notes.totalItems);
+        }
       },
       error: (err) => {
         console.error('Error fetching todos:', err);
