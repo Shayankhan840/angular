@@ -7,6 +7,16 @@
 
       <input type="search" placeholder="Search Todos" [formControl]="search" />
     </div>
+    <p class="plan-status">
+      Plan: <strong>{{ creditsService.activePlan().name }}</strong>
+      @if (creditsService.activePlan().maxTodos; as maxTodos) {
+        · {{ totalTodosCount() }} / {{ maxTodos }} todos
+      }
+      @if (!creditsService.canEditTodos()) {
+        · Editing disabled
+      }
+      · <a routerLink="/credits">View plans</a>
+    </p>
   </div>
 
   <div class="d-flex flex-wrap gap-3">
@@ -21,7 +31,13 @@
         </p>
       </div>
       <div class="card-footer d-flex justify-content-end gap-2">
-        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onUpdate(todo)">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary"
+          [disabled]="!creditsService.canEditTodos()"
+          [title]="creditsService.canEditTodos() ? 'Edit todo' : 'Editing is not available on the Free plan'"
+          (click)="onUpdate(todo)"
+        >
           Edit
         </button>
         <button type="button" class="btn btn-sm btn-outline-danger" (click)="handleDelClick(todo)">
