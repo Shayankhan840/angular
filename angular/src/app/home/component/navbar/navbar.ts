@@ -32,4 +32,8 @@ export class Navbar {
     this.router.navigate(['/prac']);
   }
 
+  openCredits() {
+    this.router.navigate(['/credits']);
+  }
+
 }

@@ -1,0 +1,37 @@
+<app-navbar></app-navbar>
+
+<main class="credits-page">
+  <div class="credits-container">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Credit Plans</h1>
+        <p class="page-subtitle">Choose a plan to add credits to your account.</p>
+      </div>
+      <a class="back-link" routerLink="/home">Back to Home</a>
+    </header>
+
+    <section class="plans-grid" aria-label="Available credit plans">
+      @for (plan of plans; track plan.id) {
+      <article class="plan-card">
+        <div class="plan-header">
+          <h2 class="plan-name">{{ plan.name }}</h2>
+          <p class="plan-description">{{ plan.description }}</p>
+        </div>
+
+        <div class="plan-pricing">
+          <span class="plan-price">${{ plan.price }}</span>
+          <span class="plan-credits">{{ plan.credits }} credits</span>
+        </div>
+
+        <ul class="plan-features">
+          @for (feature of plan.features; track feature) {
+          <li>{{ feature }}</li>
+          }
+        </ul>
+
+        <button type="button" class="plan-button">Select Plan</button>
+      </article>
+      }
+    </section>
+  </div>
+</main>

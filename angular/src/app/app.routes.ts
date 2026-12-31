@@ -25,6 +25,11 @@ export const routes: Routes = [
     children: pracRoutes,
   },
   {
+    path: "credits",
+    loadChildren: () => import('./credits/credits.route').then(m => m.creditsRoutes),
+    canActivate: [authGuard],
+  },
+  {
     path: "",
     children: publicRoutes,
   },
