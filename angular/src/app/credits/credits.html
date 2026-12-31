@@ -12,25 +12,39 @@
 
     <section class="plans-grid" aria-label="Available credit plans">
       @for (plan of plans; track plan.id) {
-      <article class="plan-card">
-        <div class="plan-header">
-          <h2 class="plan-name">{{ plan.name }}</h2>
-          <p class="plan-description">{{ plan.description }}</p>
-        </div>
+        @let isActive = activePlanId() === plan.id;
+        <article class="plan-card" [class.plan-card--active]="isActive">
+          <div class="plan-header">
+            <div class="plan-name-row">
+              <h2 class="plan-name">{{ plan.name }}</h2>
+              @if (isActive) {
+                <span class="active-label">Active</span>
+              }
+            </div>
+            <p class="plan-description">{{ plan.description }}</p>
+          </div>
 
-        <div class="plan-pricing">
-          <span class="plan-price">${{ plan.price }}</span>
-          <span class="plan-credits">{{ plan.credits }} credits</span>
-        </div>
+          <div class="plan-pricing">
+            <span class="plan-price">${{ plan.price }}</span>
+            <span class="plan-credits">
+              @if (plan.credits !== null) {
+                {{ plan.credits }} credits
+              } @else {
+                Up to {{ plan.maxTodos }} todos
+              }
+            </span>
+          </div>
 
-        <ul class="plan-features">
-          @for (feature of plan.features; track feature) {
-          <li>{{ feature }}</li>
-          }
-        </ul>
+          <ul class="plan-features">
+            @for (feature of plan.features; track feature) {
+              <li>{{ feature }}</li>
+            }
+          </ul>
 
-        <button type="button" class="plan-button">Select Plan</button>
-      </article>
+          <button type="button" class="plan-button" [disabled]="isActive">
+            {{ isActive ? 'Current Plan' : 'Select Plan' }}
+          </button>
+        </article>
       }
     </section>
   </div>
