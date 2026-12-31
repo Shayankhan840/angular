@@ -44,7 +44,7 @@ export class HomeService {
       .set('search', search);
 
     return this.http
-      .get<{ notes: { data: Todo[] } }>(
+      .get<{ notes: { totalItems: number; data: Todo[] } }>(
         `${this.apiUrl}/notes`,
         {
           params,
@@ -52,7 +52,7 @@ export class HomeService {
         }
       )
       .pipe(
-        map((res) => res.notes.data)
+        map((res) => res.notes)
       );
   }
   deleteTodo(todo: Todo) {
