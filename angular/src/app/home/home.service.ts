@@ -38,13 +38,15 @@ export class HomeService {
 
   }
 
-  getTodos(search: string) {
+  getTodos(search: string, page: number = 1, limit: number = 5) {
 
     const params = new HttpParams()
-      .set('search', search);
+      .set('search', search)
+      .set('page', page.toString())
+      .set('limit', limit.toString());
 
     return this.http
-      .get<{ notes: { totalItems: number; data: Todo[] } }>(
+      .get<{ notes: { totalItems: number; totalPages: number, currentPage: number, data: Todo[] } }>(
         `${this.apiUrl}/notes`,
         {
           params,

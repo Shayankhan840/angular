@@ -1,4 +1,4 @@
-import { Component, inject, signal, Injectable } from '@angular/core';
+import { Component, computed, inject, signal, Injectable } from '@angular/core';
 import { Navbar } from './component/navbar/navbar';
 import { AddTodoModal } from './component/add-todo-modal/add-todo-modal';
 import { HomeService } from './home.service';
@@ -33,6 +33,10 @@ export class Home {
   isDelModalOpen = signal(false);
   todos = signal<Todo[]>([]);
   readonly totalTodosCount = signal(0);
+  readonly currentPage = signal(1);
+  readonly filteredTotal = signal(0);
+  readonly pageSize = 5;
+  readonly totalPages = computed(() => Math.max(1, Math.ceil(this.filteredTotal() / this.pageSize)));
   response = signal<{ reason: string, result: boolean }>({ reason: '', result: false, });
 
   selectedTodoId?: number;
@@ -48,7 +52,7 @@ export class Home {
   ngOnInit(): void {
     this.getTodos('');
     this.search.valueChanges.pipe(debounceTime(500), distinctUntilChanged()).subscribe((value) => {
-      this.getTodos(value || '');
+      this.getTodos(value || '', 1);
     });
     console.log('search Value:', this.search);
   }
@@ -146,7 +150,7 @@ export class Home {
     this.homeServices.deleteTodo(todo).subscribe({
       next: () => {
         this.toaster.success('Todo Delete Successfully');
-        this.getTodos("");
+        this.getTodos(this.search.value || '', this.currentPage());
       },
       error: (error) => {
         console.error(`error in creating todos`, error);
@@ -154,10 +158,28 @@ export class Home {
     })
   }
 
-  getTodos(search: string) {
+  prevPage() {
+    if (this.currentPage() > 1) {
+      this.getTodos(this.search.value || '', this.currentPage() - 1);
+    }
+  }
+
+  nextPage() {
+    if (this.currentPage() < this.totalPages()) {
+      this.getTodos(this.search.value || '', this.currentPage() + 1);
+    }
+  }
+
+  getTodos(search: string, page: number = 1) {
     console.log('home service for getting todos');
-    this.homeServices.getTodos(search).subscribe({
+    this.homeServices.getTodos(search, page, this.pageSize).subscribe({
       next: (notes) => {
+        if (notes.data.length === 0 && page > 1 && notes.totalItems > 0) {
+          this.getTodos(search, page - 1);
+          return;
+        }
+        this.currentPage.set(notes.currentPage);
+        this.filteredTotal.set(notes.totalItems);
         this.todos.set(notes.data);
         if (!search.trim()) {
           this.totalTodosCount.set(notes.totalItems);
