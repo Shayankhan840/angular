@@ -49,6 +49,27 @@
     <p class="text-muted">No todos yet. Click "+ Add Todo" to create one.</p>
     }
   </div>
+  @if (totalPages() > 1) {
+  <div class="pagination-bar">
+    <button
+      type="button"
+      class="btn btn-sm btn-outline-secondary"
+      [disabled]="currentPage() === 1"
+      (click)="prevPage()"
+    >
+      Previous
+    </button>
+    <span class="page-info">Page {{ currentPage() }} of {{ totalPages() }}</span>
+    <button
+      type="button"
+      class="btn btn-sm btn-outline-secondary"
+      [disabled]="currentPage() >= totalPages()"
+      (click)="nextPage()"
+    >
+      Next
+    </button>
+  </div>
+  }
   <!-- Renders the modal component only when isModalOpen() is true -->
   @if (isModalOpen()) {
   <app-add-todo-modal [data]="selectedTodo" (close)="closeModal()" (todoAdded)="onTodoAdded($event)" (todoEdit)="updateTodo($event)" />
