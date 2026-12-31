@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../auth.service';
+import { CreditsService } from '../../credits/credits.service';
 import { FormsModule } from '@angular/forms';
 import { User } from '../auth.model';
 
@@ -12,6 +13,7 @@ import { User } from '../auth.model';
 })
 export class Login {
   private authService = inject(AuthService);
+  private readonly creditsService = inject(CreditsService);
   private router = inject(Router);
   email: string = '';
   password: string = '';
@@ -32,6 +34,7 @@ export class Login {
     this.authService.login(user).subscribe({
       next: (response) => {
         this.authService.setUser(this.email);
+        this.creditsService.activateFreePlan();
         this.router.navigate(['/home']);
         this.isLoading.set(false);
       },
