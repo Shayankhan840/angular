@@ -1,23 +1,44 @@
-<div class="main-container">
-
-  <div class="inner-container" [style.height.percent]="config()?.height || null" [style.width.px]="config()?.width || null">
-    @if(true){
-    <div class=" heading">
-      <span>{{data()?.heading || "Heading"}}</span>
+<div class="main-container" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" (click)="onAction(false)">
+  <div
+    class="inner-container"
+    [style.height.percent]="config()?.height || null"
+    [style.width.px]="config()?.width || null"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="heading">
+      <h2 id="confirm-modal-title">{{ data()?.heading || 'Confirm Action' }}</h2>
     </div>
-    }
+
     <div class="description">
-      <span>{{data()?.description || "Are you sure you want this?"}}</span>
+      <p>{{ data()?.description || 'Are you sure you want to continue?' }}</p>
     </div>
 
     <div class="reason">
-      <textarea placeholder="reason" [formControl]="reason"></textarea>
+      <label for="confirm-reason">Reason (optional)</label>
+      <textarea
+        id="confirm-reason"
+        placeholder="Enter a reason..."
+        [formControl]="reason"
+      ></textarea>
     </div>
 
-
     <div class="button-container">
-      <button class="btn1" [style.background-Color]="config()?.prmiaryButton || null" (click)="onAction(true)">Yes</button>
-      <button class="btn2" [style.background-Color]="config()?.secondryButton || null" (click)="onAction(false)">No</button>
+      <button
+        type="button"
+        class="btn2"
+        [style.background-color]="config()?.secondryButton || null"
+        (click)="onAction(false)"
+      >
+        No
+      </button>
+      <button
+        type="button"
+        class="btn1"
+        [style.background-color]="config()?.prmiaryButton || null"
+        (click)="onAction(true)"
+      >
+        Yes
+      </button>
     </div>
   </div>
 </div>
