@@ -40,6 +40,7 @@ export class Payment implements OnInit {
   });
 
   ngOnInit(): void {
+
     const planId = this.route.snapshot.paramMap.get('planId');
     const plan = this.creditsService.plans.find((p) => p.id === planId);
 
