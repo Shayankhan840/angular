@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Navbar } from '../home/component/navbar/navbar';
-import { CreditsService } from './credits.service';
+import { CreditPlan, CreditsService, PlanId } from './credits.service';
 
 @Component({
   imports: [Navbar, RouterLink],
@@ -11,7 +11,18 @@ import { CreditsService } from './credits.service';
 })
 export class Credits {
   private readonly creditsService = inject(CreditsService);
+  private readonly router = inject(Router);
 
   readonly plans = this.creditsService.plans;
   readonly activePlanId = this.creditsService.activePlanId;
+
+  selectPlan(plan: CreditPlan): void {
+    if (plan.id === PlanId.Free) {
+      this.creditsService.activateFreePlan();
+      this.router.navigate(['/home']);
+      return;
+    }
+
+    this.router.navigate(['/credits/payment', plan.id]);
+  }
 }

@@ -1,0 +1,106 @@
+<app-navbar></app-navbar>
+
+<main class="payment-page">
+  <div class="payment-container">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Payment Details</h1>
+        <p class="page-subtitle">Enter your card information to complete your purchase.</p>
+      </div>
+      <a class="back-link" routerLink="/credits">Back to Plans</a>
+    </header>
+
+    @if (selectedPlan(); as plan) {
+      <section class="summary-card" aria-label="Selected plan summary">
+        <div class="summary-info">
+          <span class="summary-name">{{ plan.name }} Plan</span>
+          <span class="summary-credits">{{ plan.credits }} credits</span>
+        </div>
+        <span class="summary-price">${{ plan.price }}</span>
+      </section>
+
+      <section class="payment-card">
+        @let cardType = paymentForm.controls.cardType;
+        @let cardHolderName = paymentForm.controls.cardHolderName;
+        @let cardNumber = paymentForm.controls.cardNumber;
+        @let cvc = paymentForm.controls.cvc;
+
+        <form class="payment-form" [formGroup]="paymentForm" (ngSubmit)="onPurchase()" novalidate>
+          <div class="form-field">
+            <label for="card-type">Card Type</label>
+            <select id="card-type" [formControl]="cardType">
+              @for (type of cardTypes; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
+            </select>
+            @if (cardType.touched && cardType.hasError('required')) {
+              <small class="error-text">Card type is required.</small>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="card-holder">Cardholder Name</label>
+            <input
+              id="card-holder"
+              type="text"
+              autocomplete="cc-name"
+              placeholder="Name on card"
+              [formControl]="cardHolderName"
+            />
+            @if (cardHolderName.touched && cardHolderName.hasError('required')) {
+              <small class="error-text">Cardholder name is required.</small>
+            } @else if (cardHolderName.touched && cardHolderName.hasError('minlength')) {
+              <small class="error-text">Enter at least 2 characters.</small>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="card-number">Card Number</label>
+              <input
+                id="card-number"
+                type="text"
+                inputmode="numeric"
+                maxlength="19"
+                autocomplete="cc-number"
+                placeholder="1234567890123456"
+                [formControl]="cardNumber"
+              />
+              @if (cardNumber.touched && cardNumber.hasError('required')) {
+                <small class="error-text">Card number is required.</small>
+              } @else if (cardNumber.touched && cardNumber.hasError('pattern')) {
+                <small class="error-text">Enter 13 to 19 digits only.</small>
+              }
+            </div>
+
+            <div class="form-field form-field--cvc">
+              <label for="card-cvc">CVC</label>
+              <input
+                id="card-cvc"
+                type="password"
+                inputmode="numeric"
+                maxlength="4"
+                autocomplete="cc-csc"
+                placeholder="123"
+                [formControl]="cvc"
+              />
+              @if (cvc.touched && cvc.hasError('required')) {
+                <small class="error-text">CVC is required.</small>
+              } @else if (cvc.touched && cvc.hasError('pattern')) {
+                <small class="error-text">Enter 3 or 4 digits.</small>
+              }
+            </div>
+          </div>
+
+          <p class="security-note">
+            Demo mode: card details are validated locally and are not saved.
+          </p>
+
+          <button type="submit" class="purchase-button">
+            Purchase (${{ plan.price }})
+          </button>
+        </form>
+      </section>
+    }
+  </div>
+</main>

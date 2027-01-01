@@ -35,7 +35,12 @@
             }
           </ul>
 
-          <button type="button" class="plan-button" [disabled]="isActive">
+          <button
+            type="button"
+            class="plan-button"
+            [disabled]="isActive"
+            (click)="selectPlan(plan)"
+          >
             {{ isActive ? 'Current Plan' : 'Select Plan' }}
           </button>
         </article>
