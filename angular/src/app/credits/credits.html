@@ -26,13 +26,7 @@
 
           <div class="plan-pricing">
             <span class="plan-price">${{ plan.price }}</span>
-            <span class="plan-credits">
-              @if (plan.credits !== null) {
-                {{ plan.credits }} credits
-              } @else {
-                Up to {{ plan.maxTodos }} todos
-              }
-            </span>
+            <span class="plan-credits">{{ plan.credits }} credits</span>
           </div>
 
           <ul class="plan-features">

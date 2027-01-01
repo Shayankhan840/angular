@@ -7,13 +7,23 @@ export enum PlanId {
   Pro = 'pro',
 }
 
+export enum FeatureId {
+  AddTodo = 'add_todo',
+  UpdateTodo = 'update_todo',
+  DeleteTodo = 'delete_todo',
+}
+
+export interface CreditFeature {
+  id: FeatureId;
+  name: string;
+  cost: number;
+}
+
 export interface CreditPlan {
   id: PlanId;
   name: string;
   price: number;
-  credits: number | null;
-  maxTodos: number | null;
-  canEditTodos: boolean;
+  credits: number;
   description: string;
   features: string[];
 }
@@ -24,18 +34,21 @@ const ACTIVE_PLAN_KEY = 'activePlan';
   providedIn: 'root',
 })
 export class CreditsService {
+  readonly features: CreditFeature[] = [
+    { id: FeatureId.AddTodo, name: 'Add a todo', cost: 3 },
+    { id: FeatureId.UpdateTodo, name: 'Update a todo', cost: 2 },
+    { id: FeatureId.DeleteTodo, name: 'Delete a todo', cost: 1 },
+  ];
+
   readonly plans: CreditPlan[] = [
     {
       id: PlanId.Free,
       name: 'Free',
       price: 0,
-      credits: null,
-      maxTodos: 10,
-      canEditTodos: false,
+      credits: 20,
       description: 'Default plan for new accounts.',
       features: [
-        'Up to 10 todos',
-        'Editing todos disabled',
+        '20 credits included',
         'Active automatically',
       ],
     },
@@ -44,12 +57,9 @@ export class CreditsService {
       name: 'Starter',
       price: 5,
       credits: 100,
-      maxTodos: null,
-      canEditTodos: true,
       description: 'For light and occasional use.',
       features: [
         '100 credits included',
-        'Edit todos enabled',
         'One-time purchase',
         'No expiration date',
       ],
@@ -59,12 +69,9 @@ export class CreditsService {
       name: 'Standard',
       price: 15,
       credits: 500,
-      maxTodos: null,
-      canEditTodos: true,
       description: 'For regular everyday work.',
       features: [
         '500 credits included',
-        'Edit todos enabled',
         'One-time purchase',
         'No expiration date',
       ],
@@ -74,12 +81,9 @@ export class CreditsService {
       name: 'Pro',
       price: 35,
       credits: 1500,
-      maxTodos: null,
-      canEditTodos: true,
       description: 'For frequent and heavy usage.',
       features: [
         '1,500 credits included',
-        'Edit todos enabled',
         'One-time purchase',
         'No expiration date',
       ],
@@ -90,7 +94,6 @@ export class CreditsService {
   readonly activePlan = computed(
     () => this.plans.find((plan) => plan.id === this.activePlanId()) ?? this.plans[0],
   );
-  readonly canEditTodos = computed(() => this.activePlan().canEditTodos);
 
   activateFreePlan() {
     this.setPlan(PlanId.Free);
@@ -99,11 +102,6 @@ export class CreditsService {
   setPlan(planId: PlanId) {
     this.activePlanId.set(planId);
     localStorage.setItem(ACTIVE_PLAN_KEY, planId);
-  }
-
-  canCreateTodo(currentCount: number): boolean {
-    const maxTodos = this.activePlan().maxTodos;
-    return maxTodos === null || currentCount < maxTodos;
   }
 
   private getStoredPlan(): PlanId {

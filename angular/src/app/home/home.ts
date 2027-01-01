@@ -58,10 +58,6 @@ export class Home {
   }
 
   openModal() {
-    if (!this.creditsService.canCreateTodo(this.totalTodosCount())) {
-      this.toaster.error('Free plan allows up to 10 todos. Upgrade your plan to add more.');
-      return;
-    }
     this.selectedTodo = null;
     this.isModalOpen.set(true);
   }
@@ -82,10 +78,6 @@ export class Home {
   }
 
   onTodoAdded(todo: { title: string; content: string }) {
-    if (!this.creditsService.canCreateTodo(this.totalTodosCount())) {
-      this.toaster.error('Free plan allows up to 10 todos. Upgrade your plan to add more.');
-      return;
-    }
     console.log('Todo added:', todo);
     this.homeServices.createTodo(todo).subscribe({
       next: (createdTodoId) => {
@@ -107,10 +99,6 @@ export class Home {
   }
 
   updateTodo(todo: Todo) {
-    if (!this.creditsService.canEditTodos()) {
-      this.toaster.error('Editing todos is not available on the Free plan.');
-      return;
-    }
     console.log('Todo added:', todo);
     this.homeServices.updateTodo(todo).subscribe({
       next: (updatedTodo) => {
@@ -132,10 +120,6 @@ export class Home {
   }
 
   onUpdate(todo: Todo) {
-    if (!this.creditsService.canEditTodos()) {
-      this.toaster.error('Editing todos is not available on the Free plan.');
-      return;
-    }
     console.log(`Home : ${todo.id}`);
     this.selectedTodo = todo;
 
